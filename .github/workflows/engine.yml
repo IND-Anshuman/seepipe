@@ -1,0 +1,15 @@
+# Builds the engine from psh's source, and fails if the files in this repository are different.
+name: Engine
+on:
+  push: { branches: [main], paths: [engine/**, .github/workflows/engine.yml] }
+  pull_request: { paths: [engine/**, .github/workflows/engine.yml] }
+permissions: { contents: read }
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build --output engine/psh engine
+      - run: git diff --exit-code
