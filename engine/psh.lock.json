@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/earendil-works/psh",
+  "commit": "234d9a999dd82bed91046b018feedb2a2016a123",
+  "sha256": {
+    "psh.wasm": "c7eb81afbdcb5866ae64dd9375acedca852ed6441007f7aedd9235ef813cf260",
+    "psh.mjs": "a29a565052900846a65d8b5bef708e356326fd049a89bd2e226077b007bf4772",
+    "NOTICE": "fb7ed554c47fa30579b45de7ebe2c92efc56dd682fbf5489bf5c9b6e32663aef",
+    "LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSE-MIT": "0567286d50b2c4b4afae9b98caa0824e38e68ea3bb9382782232e0af372cd1ef",
+    "THIRD-PARTY": "30c73a55edd39a93bc6b358537f7044c5f4392c2fbb29dcd97b9ad8fe83f87b8"
+  }
+}
