@@ -1,0 +1,36 @@
+{
+  "name": "seepipe",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Paste a shell pipeline. Click any line. See where it came from and where it went.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/pages.ts",
+    "preview": "vite preview --port 4174 --strictPort",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test page script share examples && playwright test budget --project=chromium --workers=1",
+    "typecheck": "tsc",
+    "golden": "node scripts/golden.ts",
+    "docs": "node scripts/differences.ts",
+    "recording": "node scripts/recording.ts",
+    "engine": "docker build --output engine/psh engine"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  }
+}

@@ -1,0 +1,9 @@
+seepipe
+Copyright 2026 The seepipe authors
+
+This product includes psh (https://github.com/earendil-works/psh), used under the Apache License 2.0.
+Code that was copied into psh is credited in engine/psh/NOTICE. The packages that are compiled into it are
+credited in engine/psh/THIRD-PARTY.
+
+The page also includes Preact (MIT) and the Atkinson Hyperlegible fonts (SIL Open Font License 1.1).
+docs/licences.md explains what each licence asks for, and where seepipe does it.
