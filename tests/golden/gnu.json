@@ -1,0 +1,2612 @@
+{
+ "tools": [
+  "sort (GNU coreutils) 9.7",
+  "grep (GNU grep) 3.11",
+  "sed (GNU sed) 4.9",
+  "GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+  "jq-1.7",
+  "column from util-linux 2.41.5"
+ ],
+ "runs": [
+  {
+   "pipeline": "head -4 codes.txt | tr '[:upper:]' '[:lower:]'",
+   "steps": [
+    {
+     "source": "head -4 codes.txt",
+     "exitCode": 0,
+     "text": "AB-1200\nAb-1300\ncd-1400\nCD-1500\n"
+    },
+    {
+     "source": "tr '[:upper:]' '[:lower:]'",
+     "exitCode": 0,
+     "text": "ab-1200\nab-1300\ncd-1400\ncd-1500\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F, 'NR > 1 && $2 != $3 { print $1 \": \" $3 - $2 }' stock.csv | sort",
+   "steps": [
+    {
+     "source": "awk -F, 'NR > 1 && $2 != $3 { print $1 \": \" $3 - $2 }' stock.csv",
+     "exitCode": 0,
+     "text": "lamps: -2\nnotebooks: 6\ndesks: -1\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "desks: -1\nlamps: -2\nnotebooks: 6\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep ERROR app.log | sed 's/^\\[[^]]*\\] //' | sort | uniq -c | sort -rn",
+   "steps": [
+    {
+     "source": "grep ERROR app.log",
+     "exitCode": 0,
+     "text": "[2026-12-22 09:14:40] ERROR database timeout\n[2026-12-22 09:16:03] ERROR disk full\n[2026-12-22 09:16:09] ERROR database timeout\n[2026-12-22 09:18:21] ERROR database timeout\n[2026-12-22 09:19:30] ERROR payment refused\n[2026-12-22 09:21:48] ERROR disk full\n"
+    },
+    {
+     "source": "sed 's/^\\[[^]]*\\] //'",
+     "exitCode": 0,
+     "text": "ERROR database timeout\nERROR disk full\nERROR database timeout\nERROR database timeout\nERROR payment refused\nERROR disk full\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "ERROR database timeout\nERROR database timeout\nERROR database timeout\nERROR disk full\nERROR disk full\nERROR payment refused\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      3 ERROR database timeout\n      2 ERROR disk full\n      1 ERROR payment refused\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      3 ERROR database timeout\n      2 ERROR disk full\n      1 ERROR payment refused\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -oE '[[:alnum:]._+-]+@[[:alnum:].-]+' contacts.txt | tr 'A-Z' 'a-z' | sort -u",
+   "steps": [
+    {
+     "source": "grep -oE '[[:alnum:]._+-]+@[[:alnum:].-]+' contacts.txt",
+     "exitCode": 0,
+     "text": "asha@example.com\nben.okafor@example.org\nOrders@Example.com\nasha@example.com\nemile+shop@example.net\n"
+    },
+    {
+     "source": "tr 'A-Z' 'a-z'",
+     "exitCode": 0,
+     "text": "asha@example.com\nben.okafor@example.org\norders@example.com\nasha@example.com\nemile+shop@example.net\n"
+    },
+    {
+     "source": "sort -u",
+     "exitCode": 0,
+     "text": "asha@example.com\nben.okafor@example.org\nemile+shop@example.net\norders@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort names.txt | uniq -d",
+   "steps": [
+    {
+     "source": "sort names.txt",
+     "exitCode": 0,
+     "text": "Asha Rao\nAsha Rao\nAsha Rao\nBen Okafor\nBen Okafor\nChitra Iyer\nDev Patel\nFarah Khan\nÉmile Roux\n"
+    },
+    {
+     "source": "uniq -d",
+     "exitCode": 0,
+     "text": "Asha Rao\nBen Okafor\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -rh sizes.txt | head -3",
+   "steps": [
+    {
+     "source": "sort -rh sizes.txt",
+     "exitCode": 0,
+     "text": "3.1G\t./videos\n850M\t./backups\n1.2M\t./photos\n900K\t./music\n12K\t./scripts\n4.0K\t./notes\n"
+    },
+    {
+     "source": "head -3",
+     "exitCode": 0,
+     "text": "3.1G\t./videos\n850M\t./backups\n1.2M\t./photos\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -B 2 -A 1 CRASH app.log | cut -d' ' -f2-",
+   "steps": [
+    {
+     "source": "grep -B 2 -A 1 CRASH app.log",
+     "exitCode": 0,
+     "text": "2026-12-22 09:15:58 upload started: photo.png\n2026-12-22 09:16:03 memory almost full\n2026-12-22 09:16:04 CRASH out of memory\n2026-12-22 09:16:10 server started\n"
+    },
+    {
+     "source": "cut -d' ' -f2-",
+     "exitCode": 0,
+     "text": "09:15:58 upload started: photo.png\n09:16:03 memory almost full\n09:16:04 CRASH out of memory\n09:16:10 server started\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -cs 'A-Za-z' '\\n' < book.txt | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head -5",
+   "steps": [
+    {
+     "source": "tr -cs 'A-Za-z' '\\n' < book.txt",
+     "exitCode": 0,
+     "text": "It\nwas\nthe\nbest\nof\ntimes\nit\nwas\nthe\nworst\nof\ntimes\nit\nwas\nthe\nage\nof\nwisdom\nit\nwas\nthe\nage\nof\nfoolishness\nit\nwas\nthe\nepoch\nof\nbelief\nit\nwas\nthe\nepoch\nof\nincredulity\n"
+    },
+    {
+     "source": "tr 'A-Z' 'a-z'",
+     "exitCode": 0,
+     "text": "it\nwas\nthe\nbest\nof\ntimes\nit\nwas\nthe\nworst\nof\ntimes\nit\nwas\nthe\nage\nof\nwisdom\nit\nwas\nthe\nage\nof\nfoolishness\nit\nwas\nthe\nepoch\nof\nbelief\nit\nwas\nthe\nepoch\nof\nincredulity\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "age\nage\nbelief\nbest\nepoch\nepoch\nfoolishness\nincredulity\nit\nit\nit\nit\nit\nit\nof\nof\nof\nof\nof\nof\nthe\nthe\nthe\nthe\nthe\nthe\ntimes\ntimes\nwas\nwas\nwas\nwas\nwas\nwas\nwisdom\nworst\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      2 age\n      1 belief\n      1 best\n      2 epoch\n      1 foolishness\n      1 incredulity\n      6 it\n      6 of\n      6 the\n      2 times\n      6 was\n      1 wisdom\n      1 worst\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      6 was\n      6 the\n      6 of\n      6 it\n      2 times\n      2 epoch\n      2 age\n      1 worst\n      1 wisdom\n      1 incredulity\n      1 foolishness\n      1 best\n      1 belief\n"
+    },
+    {
+     "source": "head -5",
+     "exitCode": 0,
+     "text": "      6 was\n      6 the\n      6 of\n      6 it\n      2 times\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq -r '.users[] | select(.active) | .name + \" \" + .city' users.json | sort",
+   "steps": [
+    {
+     "source": "jq -r '.users[] | select(.active) | .name + \" \" + .city' users.json",
+     "exitCode": 0,
+     "text": "Farah Pune\nAsha Mysuru\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "Asha Mysuru\nFarah Pune\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -v '^[[:space:]]*$' notes.txt | cat -n",
+   "steps": [
+    {
+     "source": "grep -v '^[[:space:]]*$' notes.txt",
+     "exitCode": 0,
+     "text": "Buy milk\nCall the bank\nWater the plants\n"
+    },
+    {
+     "source": "cat -n",
+     "exitCode": 0,
+     "text": "     1\tBuy milk\n     2\tCall the bank\n     3\tWater the plants\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat names.txt | awk '!seen[$0]++'",
+   "steps": [
+    {
+     "source": "cat names.txt",
+     "exitCode": 0,
+     "text": "Asha Rao\nBen Okafor\nChitra Iyer\nAsha Rao\nDev Patel\nÉmile Roux\nBen Okafor\nFarah Khan\nAsha Rao\n"
+    },
+    {
+     "source": "awk '!seen[$0]++'",
+     "exitCode": 0,
+     "text": "Asha Rao\nBen Okafor\nChitra Iyer\nDev Patel\nÉmile Roux\nFarah Khan\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed '/^server/s/http:/https:/' settings.txt | grep '^server'",
+   "steps": [
+    {
+     "source": "sed '/^server/s/http:/https:/' settings.txt",
+     "exitCode": 0,
+     "text": "name = shop\nserver.main = https://example.com\nserver.images = https://img.example.com\nhelp = http://example.com/help\n"
+    },
+    {
+     "source": "grep '^server'",
+     "exitCode": 0,
+     "text": "server.main = https://example.com\nserver.images = https://img.example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -d: -f2 access.log | sort | uniq -c",
+   "steps": [
+    {
+     "source": "cut -d: -f2 access.log",
+     "exitCode": 0,
+     "text": "09\n09\n09\n09\n09\n09\n10\n10\n10\n10\n10\n10\n11\n11\n11\n11\n11\n11\n12\n12\n12\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "09\n09\n09\n09\n09\n09\n10\n10\n10\n10\n10\n10\n11\n11\n11\n11\n11\n11\n12\n12\n12\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      6 09\n      6 10\n      6 11\n      3 12\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F, '$3 > 300' orders.csv | cut -d, -f1,3",
+   "steps": [
+    {
+     "source": "awk -F, '$3 > 300' orders.csv",
+     "exitCode": 0,
+     "text": "customer,item,total\nचित्रा,lamp,340\nAsha,desk,2100\nBen,chair,899.5\nAsha,lamp,340\n"
+    },
+    {
+     "source": "cut -d, -f1,3",
+     "exitCode": 0,
+     "text": "customer,total\nचित्रा,340\nAsha,2100\nBen,899.5\nAsha,340\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{print $3, $2}' requests.log | sort -rn | head -3",
+   "steps": [
+    {
+     "source": "awk '{print $3, $2}' requests.log",
+     "exitCode": 0,
+     "text": "120 /home\n2310 /search\n95 /login\n1480 /orders\n1975 /search\n60 /about\n4025 /reports\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "4025 /reports\n2310 /search\n1975 /search\n1480 /orders\n120 /home\n95 /login\n60 /about\n"
+    },
+    {
+     "source": "head -3",
+     "exitCode": 0,
+     "text": "4025 /reports\n2310 /search\n1975 /search\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -n +2 orders.csv | sort -t, -k3,3nr",
+   "steps": [
+    {
+     "source": "tail -n +2 orders.csv",
+     "exitCode": 0,
+     "text": "Asha,notebook,120\nBen,pen,15\nचित्रा,lamp,340\nAsha,desk,2100\nBen,chair,899.5\nÉmile,pen,15\nAsha,lamp,340\nचित्रा,notebook,60\n"
+    },
+    {
+     "source": "sort -t, -k3,3nr",
+     "exitCode": 0,
+     "text": "Asha,desk,2100\nBen,chair,899.5\nAsha,lamp,340\nचित्रा,lamp,340\nAsha,notebook,120\nचित्रा,notebook,60\nBen,pen,15\nÉmile,pen,15\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{print $9}' access.log | sort | uniq -c | sort -rn",
+   "steps": [
+    {
+     "source": "awk '{print $9}' access.log",
+     "exitCode": 0,
+     "text": "200\n301\n200\n500\n301\n404\n200\n200\n200\n500\n200\n404\n200\n200\n200\n500\n404\n200\n200\n200\n200\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "200\n200\n200\n200\n200\n200\n200\n200\n200\n200\n200\n200\n200\n301\n301\n404\n404\n404\n500\n500\n500\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "     13 200\n      2 301\n      3 404\n      3 500\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "     13 200\n      3 500\n      3 404\n      2 301\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -n +2 orders.csv | cut -d, -f3 | awk '{ total += $1 } END { print total }'",
+   "steps": [
+    {
+     "source": "tail -n +2 orders.csv",
+     "exitCode": 0,
+     "text": "Asha,notebook,120\nBen,pen,15\nचित्रा,lamp,340\nAsha,desk,2100\nBen,chair,899.5\nÉmile,pen,15\nAsha,lamp,340\nचित्रा,notebook,60\n"
+    },
+    {
+     "source": "cut -d, -f3",
+     "exitCode": 0,
+     "text": "120\n15\n340\n2100\n899.5\n15\n340\n60\n"
+    },
+    {
+     "source": "awk '{ total += $1 } END { print total }'",
+     "exitCode": 0,
+     "text": "3889.5\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat access.log | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -5",
+   "steps": [
+    {
+     "source": "cat access.log",
+     "exitCode": 0,
+     "text": "192.0.2.44 - - [22/Dec/2026:09:00:00 +0000] \"GET /login HTTP/1.1\" 200 600\n203.0.113.15 - - [22/Dec/2026:09:07:13 +0000] \"GET /login HTTP/1.1\" 301 4632\n198.51.100.23 - - [22/Dec/2026:09:14:26 +0000] \"GET /about HTTP/1.1\" 200 5256\n203.0.113.7 - - [22/Dec/2026:09:21:39 +0000] \"GET /login HTTP/1.1\" 500 6281\n203.0.113.7 - - [22/Dec/2026:09:28:52 +0000] \"GET / HTTP/1.1\" 301 5708\n198.51.100.23 - - [22/Dec/2026:09:35:05 +0000] \"GET /api/orders HTTP/1.1\" 404 4257\n192.0.2.101 - - [22/Dec/2026:10:42:18 +0000] \"GET /about HTTP/1.1\" 200 7939\n198.51.100.8 - - [22/Dec/2026:10:49:31 +0000] \"GET /login HTTP/1.1\" 200 9152\n203.0.113.90 - - [22/Dec/2026:10:56:44 +0000] \"GET /login HTTP/1.1\" 200 4963\n203.0.113.90 - - [22/Dec/2026:10:03:57 +0000] \"GET /img/logo.png HTTP/1.1\" 500 5287\n198.51.100.23 - - [22/Dec/2026:10:10:10 +0000] \"GET /img/logo.png HTTP/1.1\" 200 6962\n203.0.113.7 - - [22/Dec/2026:10:17:23 +0000] \"GET /api/orders HTTP/1.1\" 404 4901\n203.0.113.7 - - [22/Dec/2026:11:24:36 +0000] \"GET /api/orders HTTP/1.1\" 200 2823\n192.0.2.44 - - [22/Dec/2026:11:31:49 +0000] \"GET /about HTTP/1.1\" 200 4434\n203.0.113.7 - - [22/Dec/2026:11:38:02 +0000] \"GET / HTTP/1.1\" 200 938\n203.0.113.7 - - [22/Dec/2026:11:45:15 +0000] \"GET /api/orders HTTP/1.1\" 500 4774\n192.0.2.44 - - [22/Dec/2026:11:52:28 +0000] \"GET /img/logo.png HTTP/1.1\" 404 7900\n192.0.2.44 - - [22/Dec/2026:11:59:41 +0000] \"GET /login HTTP/1.1\" 200 3384\n203.0.113.7 - - [22/Dec/2026:12:06:54 +0000] \"GET / HTTP/1.1\" 200 3500\n198.51.100.23 - - [22/Dec/2026:12:13:07 +0000] \"GET /api/orders HTTP/1.1\" 200 3189\n198.51.100.23 - - [22/Dec/2026:12:20:20 +0000] \"GET /login HTTP/1.1\" 200 5433\n"
+    },
+    {
+     "source": "cut -d' ' -f1",
+     "exitCode": 0,
+     "text": "192.0.2.44\n203.0.113.15\n198.51.100.23\n203.0.113.7\n203.0.113.7\n198.51.100.23\n192.0.2.101\n198.51.100.8\n203.0.113.90\n203.0.113.90\n198.51.100.23\n203.0.113.7\n203.0.113.7\n192.0.2.44\n203.0.113.7\n203.0.113.7\n192.0.2.44\n192.0.2.44\n203.0.113.7\n198.51.100.23\n198.51.100.23\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "192.0.2.101\n192.0.2.44\n192.0.2.44\n192.0.2.44\n192.0.2.44\n198.51.100.23\n198.51.100.23\n198.51.100.23\n198.51.100.23\n198.51.100.23\n198.51.100.8\n203.0.113.15\n203.0.113.7\n203.0.113.7\n203.0.113.7\n203.0.113.7\n203.0.113.7\n203.0.113.7\n203.0.113.7\n203.0.113.90\n203.0.113.90\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      1 192.0.2.101\n      4 192.0.2.44\n      5 198.51.100.23\n      1 198.51.100.8\n      1 203.0.113.15\n      7 203.0.113.7\n      2 203.0.113.90\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      7 203.0.113.7\n      5 198.51.100.23\n      4 192.0.2.44\n      2 203.0.113.90\n      1 203.0.113.15\n      1 198.51.100.8\n      1 192.0.2.101\n"
+    },
+    {
+     "source": "head -5",
+     "exitCode": 0,
+     "text": "      7 203.0.113.7\n      5 198.51.100.23\n      4 192.0.2.44\n      2 203.0.113.90\n      1 203.0.113.15\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -n +2 orders.csv | sort | awk -F, '$1 != name { if (name) print name, sum; name = $1; sum = 0 } { sum += $3 } END { print name, sum }'",
+   "steps": [
+    {
+     "source": "tail -n +2 orders.csv",
+     "exitCode": 0,
+     "text": "Asha,notebook,120\nBen,pen,15\nचित्रा,lamp,340\nAsha,desk,2100\nBen,chair,899.5\nÉmile,pen,15\nAsha,lamp,340\nचित्रा,notebook,60\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "Asha,desk,2100\nAsha,lamp,340\nAsha,notebook,120\nBen,chair,899.5\nBen,pen,15\nÉmile,pen,15\nचित्रा,lamp,340\nचित्रा,notebook,60\n"
+    },
+    {
+     "source": "awk -F, '$1 != name { if (name) print name, sum; name = $1; sum = 0 } { sum += $3 } END { print name, sum }'",
+     "exitCode": 0,
+     "text": "Asha 2560\nBen 914.5\nÉmile 15\nचित्रा 400\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat log | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -5",
+   "steps": [
+    {
+     "source": "cat log",
+     "exitCode": 0,
+     "text": "10.0.0.1 - - [22/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 812\n8.8.8.8 - - [22/Dec/2026:10:01:00 +0000] \"GET /about HTTP/1.1\" 404 90\n10.0.0.1 - - [22/Dec/2026:10:02:00 +0000] \"GET /login HTTP/1.1\" 200 4410\n10.0.0.12 - - [22/Dec/2026:11:00:00 +0000] \"GET / HTTP/1.1\" 500 13\n8.8.8.8 - - [22/Dec/2026:11:05:00 +0000] \"GET / HTTP/1.1\" 200 812\n"
+    },
+    {
+     "source": "cut -d' ' -f1",
+     "exitCode": 0,
+     "text": "10.0.0.1\n8.8.8.8\n10.0.0.1\n10.0.0.12\n8.8.8.8\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "10.0.0.1\n10.0.0.1\n10.0.0.12\n8.8.8.8\n8.8.8.8\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      2 10.0.0.1\n      1 10.0.0.12\n      2 8.8.8.8\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      2 8.8.8.8\n      2 10.0.0.1\n      1 10.0.0.12\n"
+    },
+    {
+     "source": "head -5",
+     "exitCode": 0,
+     "text": "      2 8.8.8.8\n      2 10.0.0.1\n      1 10.0.0.12\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -i error app.log | sed 's/^\\[[^]]*\\] //' | sort | uniq -c | sort -rn",
+   "steps": [
+    {
+     "source": "grep -i error app.log",
+     "exitCode": 0,
+     "text": "[2026-12-22 10:00:01] ERROR db timeout\n[2026-12-22 10:00:03] Error: disk full\n[2026-12-22 10:00:05] error db timeout\n"
+    },
+    {
+     "source": "sed 's/^\\[[^]]*\\] //'",
+     "exitCode": 0,
+     "text": "ERROR db timeout\nError: disk full\nerror db timeout\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "ERROR db timeout\nError: disk full\nerror db timeout\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      1 ERROR db timeout\n      1 Error: disk full\n      1 error db timeout\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      1 error db timeout\n      1 Error: disk full\n      1 ERROR db timeout\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F, '$3 > 100 {print $1}' orders.csv | sort -u | wc -l",
+   "steps": [
+    {
+     "source": "awk -F, '$3 > 100 {print $1}' orders.csv",
+     "exitCode": 0,
+     "text": "id\n1\n3\n"
+    },
+    {
+     "source": "sort -u",
+     "exitCode": 0,
+     "text": "1\n3\nid\n"
+    },
+    {
+     "source": "wc -l",
+     "exitCode": 0,
+     "text": "3\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -cs 'A-Za-z' '\\n' < book.txt | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn | head",
+   "steps": [
+    {
+     "source": "tr -cs 'A-Za-z' '\\n' < book.txt",
+     "exitCode": 0,
+     "text": "It\nwas\nthe\nbest\nof\ntimes\nit\nwas\nthe\nworst\nof\ntimes\nit\nwas\nthe\nage\nof\nwisdom\nit\nwas\nthe\nage\nof\nfoolishness\nit\nwas\nthe\nepoch\nof\nbelief\nit\nwas\nthe\nepoch\nof\nincredulity\nThe\nend"
+    },
+    {
+     "source": "tr 'A-Z' 'a-z'",
+     "exitCode": 0,
+     "text": "it\nwas\nthe\nbest\nof\ntimes\nit\nwas\nthe\nworst\nof\ntimes\nit\nwas\nthe\nage\nof\nwisdom\nit\nwas\nthe\nage\nof\nfoolishness\nit\nwas\nthe\nepoch\nof\nbelief\nit\nwas\nthe\nepoch\nof\nincredulity\nthe\nend"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "age\nage\nbelief\nbest\nend\nepoch\nepoch\nfoolishness\nincredulity\nit\nit\nit\nit\nit\nit\nof\nof\nof\nof\nof\nof\nthe\nthe\nthe\nthe\nthe\nthe\nthe\ntimes\ntimes\nwas\nwas\nwas\nwas\nwas\nwas\nwisdom\nworst\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      2 age\n      1 belief\n      1 best\n      1 end\n      2 epoch\n      1 foolishness\n      1 incredulity\n      6 it\n      6 of\n      7 the\n      2 times\n      6 was\n      1 wisdom\n      1 worst\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      7 the\n      6 was\n      6 of\n      6 it\n      2 times\n      2 epoch\n      2 age\n      1 worst\n      1 wisdom\n      1 incredulity\n      1 foolishness\n      1 end\n      1 best\n      1 belief\n"
+    },
+    {
+     "source": "head",
+     "exitCode": 0,
+     "text": "      7 the\n      6 was\n      6 of\n      6 it\n      2 times\n      2 epoch\n      2 age\n      1 worst\n      1 wisdom\n      1 incredulity\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat -n book.txt",
+   "steps": [
+    {
+     "source": "cat -n book.txt",
+     "exitCode": 0,
+     "text": "     1\tIt was the best of times, it was the worst of times,\n     2\tit was the age of wisdom… it was the age of foolishness,\n     3\t\n     4\t\n     5\tit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n     6\t   \n     7\tThe end"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat -b book.txt",
+   "steps": [
+    {
+     "source": "cat -b book.txt",
+     "exitCode": 0,
+     "text": "     1\tIt was the best of times, it was the worst of times,\n     2\tit was the age of wisdom… it was the age of foolishness,\n\n\n     3\tit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n     4\t   \n     5\tThe end"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat -s book.txt",
+   "steps": [
+    {
+     "source": "cat -s book.txt",
+     "exitCode": 0,
+     "text": "It was the best of times, it was the worst of times,\nit was the age of wisdom… it was the age of foolishness,\n\nit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n   \nThe end"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat -A windows.txt",
+   "steps": [
+    {
+     "source": "cat -A windows.txt",
+     "exitCode": 0,
+     "text": "b^M$\na^M$\nb^M$\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat -E tabs",
+   "steps": [
+    {
+     "source": "cat -E tabs",
+     "exitCode": 0,
+     "text": "a\tb\tc$\nlonger\tx\ty$\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat -T tabs",
+   "steps": [
+    {
+     "source": "cat -T tabs",
+     "exitCode": 0,
+     "text": "a^Ib^Ic\nlonger^Ix^Iy\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat fruit left",
+   "steps": [
+    {
+     "source": "cat fruit left",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\n\nfig\n1 one\n2 two\n4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cat - left < right",
+   "steps": [
+    {
+     "source": "cat - left < right",
+     "exitCode": 0,
+     "text": "1 uno\n3 tres\n4 cuatro\n1 one\n2 two\n4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tac fruit",
+   "steps": [
+    {
+     "source": "tac fruit",
+     "exitCode": 0,
+     "text": "fig\n\napple\napple\nfig\nPear\napple\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "nl book.txt",
+   "steps": [
+    {
+     "source": "nl book.txt",
+     "exitCode": 0,
+     "text": "     1\tIt was the best of times, it was the worst of times,\n     2\tit was the age of wisdom… it was the age of foolishness,\n       \n       \n     3\tit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n     4\t   \n     5\tThe end\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "nl -ba fruit",
+   "steps": [
+    {
+     "source": "nl -ba fruit",
+     "exitCode": 0,
+     "text": "     1\tpear\n     2\tapple\n     3\tPear\n     4\tfig\n     5\tapple\n     6\tapple\n     7\t\n     8\tfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "rev mail.txt",
+   "steps": [
+    {
+     "source": "rev mail.txt",
+     "exitCode": 0,
+     "text": ";gro.tset@bob ,moc.elpmaxe@b.a :tcatnoC\nereh enon\nmoc.elpmaxe@b.a oc.y@x\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "head fruit",
+   "steps": [
+    {
+     "source": "head fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "head -3 fruit",
+   "steps": [
+    {
+     "source": "head -3 fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "head -n 2 fruit",
+   "steps": [
+    {
+     "source": "head -n 2 fruit",
+     "exitCode": 0,
+     "text": "pear\napple\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "head -n -2 fruit",
+   "steps": [
+    {
+     "source": "head -n -2 fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "head -c 40 book.txt",
+   "steps": [
+    {
+     "source": "head -c 40 book.txt",
+     "exitCode": 0,
+     "text": "It was the best of times, it was the wor"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail fruit",
+   "steps": [
+    {
+     "source": "tail fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -3 fruit",
+   "steps": [
+    {
+     "source": "tail -3 fruit",
+     "exitCode": 0,
+     "text": "apple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -n 2 fruit",
+   "steps": [
+    {
+     "source": "tail -n 2 fruit",
+     "exitCode": 0,
+     "text": "\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -n +3 fruit",
+   "steps": [
+    {
+     "source": "tail -n +3 fruit",
+     "exitCode": 0,
+     "text": "Pear\nfig\napple\napple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tail -c 5 fruit",
+   "steps": [
+    {
+     "source": "tail -c 5 fruit",
+     "exitCode": 0,
+     "text": "\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -d, -f1,3 orders.csv",
+   "steps": [
+    {
+     "source": "cut -d, -f1,3 orders.csv",
+     "exitCode": 0,
+     "text": "id,total\n1,120\n2,15.5\n3,300\n4,7\n5,15.5\n6,99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -d, -f2- orders.csv",
+   "steps": [
+    {
+     "source": "cut -d, -f2- orders.csv",
+     "exitCode": 0,
+     "text": "customer,total\nasha,120\nben,15.5\nचित्रा,300\nasha,7\nÉmile,15.5\nben,99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -f2 tabs",
+   "steps": [
+    {
+     "source": "cut -f2 tabs",
+     "exitCode": 0,
+     "text": "b\nx\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -s -d, -f2 mail.txt",
+   "steps": [
+    {
+     "source": "cut -s -d, -f2 mail.txt",
+     "exitCode": 0,
+     "text": " bob@test.org;\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut --complement -d, -f1 orders.csv",
+   "steps": [
+    {
+     "source": "cut --complement -d, -f1 orders.csv",
+     "exitCode": 0,
+     "text": "customer,total\nasha,120\nben,15.5\nचित्रा,300\nasha,7\nÉmile,15.5\nben,99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -d, -f1,3 --output-delimiter=: orders.csv",
+   "steps": [
+    {
+     "source": "cut -d, -f1,3 --output-delimiter=: orders.csv",
+     "exitCode": 0,
+     "text": "id:total\n1:120\n2:15.5\n3:300\n4:7\n5:15.5\n6:99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -c1-3 fruit",
+   "steps": [
+    {
+     "source": "cut -c1-3 fruit",
+     "exitCode": 0,
+     "text": "pea\napp\nPea\nfig\napp\napp\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -c1-5 orders.csv",
+   "steps": [
+    {
+     "source": "cut -c1-5 orders.csv",
+     "exitCode": 0,
+     "text": "id,cu\n1,ash\n2,ben\n3,च\n4,ash\n5,Ém\n6,ben\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "cut -b1-3 fruit",
+   "steps": [
+    {
+     "source": "cut -b1-3 fruit",
+     "exitCode": 0,
+     "text": "pea\napp\nPea\nfig\napp\napp\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort fruit",
+   "steps": [
+    {
+     "source": "sort fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -r fruit",
+   "steps": [
+    {
+     "source": "sort -r fruit",
+     "exitCode": 0,
+     "text": "pear\nfig\nfig\napple\napple\napple\nPear\n\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -u fruit",
+   "steps": [
+    {
+     "source": "sort -u fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\nfig\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -f fruit",
+   "steps": [
+    {
+     "source": "sort -f fruit",
+     "exitCode": 0,
+     "text": "\napple\napple\napple\nfig\nfig\nPear\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -n right",
+   "steps": [
+    {
+     "source": "sort -n right",
+     "exitCode": 0,
+     "text": "1 uno\n3 tres\n4 cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -rn right",
+   "steps": [
+    {
+     "source": "sort -rn right",
+     "exitCode": 0,
+     "text": "4 cuatro\n3 tres\n1 uno\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -nr right",
+   "steps": [
+    {
+     "source": "sort -nr right",
+     "exitCode": 0,
+     "text": "4 cuatro\n3 tres\n1 uno\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -h sizes",
+   "steps": [
+    {
+     "source": "sort -h sizes",
+     "exitCode": 0,
+     "text": "12\t./e\n4.0K\t./a\n900K\t./c\n1.1M\t./f\n1.2M\t./b\n3G\t./d\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -rh sizes",
+   "steps": [
+    {
+     "source": "sort -rh sizes",
+     "exitCode": 0,
+     "text": "3G\t./d\n1.2M\t./b\n1.1M\t./f\n900K\t./c\n4.0K\t./a\n12\t./e\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -V months",
+   "steps": [
+    {
+     "source": "sort -V months",
+     "exitCode": 0,
+     "text": "1 Jan v1.9\n3 Mar v1.10\n12 Dec v1.2\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -g orders.csv",
+   "steps": [
+    {
+     "source": "sort -g orders.csv",
+     "exitCode": 0,
+     "text": "id,customer,total\n1,asha,120\n2,ben,15.5\n3,चित्रा,300\n4,asha,7\n5,Émile,15.5\n6,ben,99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -s -k1,1 log",
+   "steps": [
+    {
+     "source": "sort -s -k1,1 log",
+     "exitCode": 0,
+     "text": "10.0.0.1 - - [22/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 812\n10.0.0.1 - - [22/Dec/2026:10:02:00 +0000] \"GET /login HTTP/1.1\" 200 4410\n10.0.0.12 - - [22/Dec/2026:11:00:00 +0000] \"GET / HTTP/1.1\" 500 13\n8.8.8.8 - - [22/Dec/2026:10:01:00 +0000] \"GET /about HTTP/1.1\" 404 90\n8.8.8.8 - - [22/Dec/2026:11:05:00 +0000] \"GET / HTTP/1.1\" 200 812\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -u -k1,1 log",
+   "steps": [
+    {
+     "source": "sort -u -k1,1 log",
+     "exitCode": 0,
+     "text": "10.0.0.1 - - [22/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 812\n10.0.0.12 - - [22/Dec/2026:11:00:00 +0000] \"GET / HTTP/1.1\" 500 13\n8.8.8.8 - - [22/Dec/2026:10:01:00 +0000] \"GET /about HTTP/1.1\" 404 90\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -k2 sizes",
+   "steps": [
+    {
+     "source": "sort -k2 sizes",
+     "exitCode": 0,
+     "text": "4.0K\t./a\n1.2M\t./b\n900K\t./c\n3G\t./d\n12\t./e\n1.1M\t./f\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -k2,2 -k1,1nr sizes",
+   "steps": [
+    {
+     "source": "sort -k2,2 -k1,1nr sizes",
+     "exitCode": 0,
+     "text": "4.0K\t./a\n1.2M\t./b\n900K\t./c\n3G\t./d\n12\t./e\n1.1M\t./f\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -t, -k2,2 -k3,3n orders.csv",
+   "steps": [
+    {
+     "source": "sort -t, -k2,2 -k3,3n orders.csv",
+     "exitCode": 0,
+     "text": "4,asha,7\n1,asha,120\n2,ben,15.5\n6,ben,99\nid,customer,total\n5,Émile,15.5\n3,चित्रा,300\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -t, -k3,3nr orders.csv",
+   "steps": [
+    {
+     "source": "sort -t, -k3,3nr orders.csv",
+     "exitCode": 0,
+     "text": "3,चित्रा,300\n1,asha,120\n6,ben,99\n2,ben,15.5\n5,Émile,15.5\n4,asha,7\nid,customer,total\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -t , -k 3 -n orders.csv",
+   "steps": [
+    {
+     "source": "sort -t , -k 3 -n orders.csv",
+     "exitCode": 0,
+     "text": "id,customer,total\n4,asha,7\n2,ben,15.5\n5,Émile,15.5\n6,ben,99\n1,asha,120\n3,चित्रा,300\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -k2M months",
+   "steps": [
+    {
+     "source": "sort -k2M months",
+     "exitCode": 0,
+     "text": "1 Jan v1.9\n3 Mar v1.10\n12 Dec v1.2\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -M mail.txt",
+   "steps": [
+    {
+     "source": "sort -M mail.txt",
+     "exitCode": 0,
+     "text": "Contact: a.b@example.com, bob@test.org;\nnone here\nx@y.co a.b@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -b fruit",
+   "steps": [
+    {
+     "source": "sort -b fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -d mail.txt",
+   "steps": [
+    {
+     "source": "sort -d mail.txt",
+     "exitCode": 0,
+     "text": "Contact: a.b@example.com, bob@test.org;\nnone here\nx@y.co a.b@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -c fruit",
+   "steps": [
+    {
+     "source": "sort -c fruit",
+     "exitCode": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -z fruit",
+   "steps": [
+    {
+     "source": "sort -z fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\n\nfig\n\u0000"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort book.txt",
+   "steps": [
+    {
+     "source": "sort book.txt",
+     "exitCode": 0,
+     "text": "\n\n   \nIt was the best of times, it was the worst of times,\nThe end\nit was the age of wisdom… it was the age of foolishness,\nit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort windows.txt | cat -A",
+   "steps": [
+    {
+     "source": "sort windows.txt",
+     "exitCode": 0,
+     "text": "a\r\nb\r\nb\r\n"
+    },
+    {
+     "source": "cat -A",
+     "exitCode": 0,
+     "text": "a^M$\nb^M$\nb^M$\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "LC_ALL=C sort orders.csv | head -2",
+   "steps": [
+    {
+     "source": "LC_ALL=C sort orders.csv",
+     "exitCode": 0,
+     "text": "1,asha,120\n2,ben,15.5\n3,चित्रा,300\n4,asha,7\n5,Émile,15.5\n6,ben,99\nid,customer,total\n"
+    },
+    {
+     "source": "head -2",
+     "exitCode": 0,
+     "text": "1,asha,120\n2,ben,15.5\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "uniq fruit",
+   "steps": [
+    {
+     "source": "uniq fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort fruit | uniq",
+   "steps": [
+    {
+     "source": "sort fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    },
+    {
+     "source": "uniq",
+     "exitCode": 0,
+     "text": "\nPear\napple\nfig\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort fruit | uniq -c",
+   "steps": [
+    {
+     "source": "sort fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      1 \n      1 Pear\n      3 apple\n      2 fig\n      1 pear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort fruit | uniq -d",
+   "steps": [
+    {
+     "source": "sort fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    },
+    {
+     "source": "uniq -d",
+     "exitCode": 0,
+     "text": "apple\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort fruit | uniq -u",
+   "steps": [
+    {
+     "source": "sort fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    },
+    {
+     "source": "uniq -u",
+     "exitCode": 0,
+     "text": "\nPear\npear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -f fruit | uniq -i",
+   "steps": [
+    {
+     "source": "sort -f fruit",
+     "exitCode": 0,
+     "text": "\napple\napple\napple\nfig\nfig\nPear\npear\n"
+    },
+    {
+     "source": "uniq -i",
+     "exitCode": 0,
+     "text": "\napple\nfig\nPear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort -f fruit | uniq -ci",
+   "steps": [
+    {
+     "source": "sort -f fruit",
+     "exitCode": 0,
+     "text": "\napple\napple\napple\nfig\nfig\nPear\npear\n"
+    },
+    {
+     "source": "uniq -ci",
+     "exitCode": 0,
+     "text": "      1 \n      3 apple\n      2 fig\n      2 Pear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sort fruit | uniq -D",
+   "steps": [
+    {
+     "source": "sort fruit",
+     "exitCode": 0,
+     "text": "\nPear\napple\napple\napple\nfig\nfig\npear\n"
+    },
+    {
+     "source": "uniq -D",
+     "exitCode": 0,
+     "text": "apple\napple\napple\nfig\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "uniq -f1 -c log",
+   "steps": [
+    {
+     "source": "uniq -f1 -c log",
+     "exitCode": 0,
+     "text": "      1 10.0.0.1 - - [22/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 812\n      1 8.8.8.8 - - [22/Dec/2026:10:01:00 +0000] \"GET /about HTTP/1.1\" 404 90\n      1 10.0.0.1 - - [22/Dec/2026:10:02:00 +0000] \"GET /login HTTP/1.1\" 200 4410\n      1 10.0.0.12 - - [22/Dec/2026:11:00:00 +0000] \"GET / HTTP/1.1\" 500 13\n      1 8.8.8.8 - - [22/Dec/2026:11:05:00 +0000] \"GET / HTTP/1.1\" 200 812\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "uniq -s 2 left",
+   "steps": [
+    {
+     "source": "uniq -s 2 left",
+     "exitCode": 0,
+     "text": "1 one\n2 two\n4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "uniq -w 1 log",
+   "steps": [
+    {
+     "source": "uniq -w 1 log",
+     "exitCode": 0,
+     "text": "10.0.0.1 - - [22/Dec/2026:10:00:00 +0000] \"GET / HTTP/1.1\" 200 812\n8.8.8.8 - - [22/Dec/2026:10:01:00 +0000] \"GET /about HTTP/1.1\" 404 90\n10.0.0.1 - - [22/Dec/2026:10:02:00 +0000] \"GET /login HTTP/1.1\" 200 4410\n8.8.8.8 - - [22/Dec/2026:11:05:00 +0000] \"GET / HTTP/1.1\" 200 812\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr 'a-z' 'A-Z' < book.txt",
+   "steps": [
+    {
+     "source": "tr 'a-z' 'A-Z' < book.txt",
+     "exitCode": 0,
+     "text": "IT WAS THE BEST OF TIMES, IT WAS THE WORST OF TIMES,\nIT WAS THE AGE OF WISDOM… IT WAS THE AGE OF FOOLISHNESS,\n\n\nIT WAS THE EPOCH OF BELIEF — IT WAS नमस्ते 🙂 THE EPOCH OF INCREDULITY.\n   \nTHE END"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr '[:lower:]' '[:upper:]' < mail.txt",
+   "steps": [
+    {
+     "source": "tr '[:lower:]' '[:upper:]' < mail.txt",
+     "exitCode": 0,
+     "text": "CONTACT: A.B@EXAMPLE.COM, BOB@TEST.ORG;\nNONE HERE\nX@Y.CO A.B@EXAMPLE.COM\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -d '\\r' < windows.txt",
+   "steps": [
+    {
+     "source": "tr -d '\\r' < windows.txt",
+     "exitCode": 0,
+     "text": "b\na\nb\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -d '\\n' < fruit",
+   "steps": [
+    {
+     "source": "tr -d '\\n' < fruit",
+     "exitCode": 0,
+     "text": "pearapplePearfigappleapplefig"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -s 'p' < fruit",
+   "steps": [
+    {
+     "source": "tr -s 'p' < fruit",
+     "exitCode": 0,
+     "text": "pear\naple\nPear\nfig\naple\naple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -s ' ' '\\n' < mail.txt",
+   "steps": [
+    {
+     "source": "tr -s ' ' '\\n' < mail.txt",
+     "exitCode": 0,
+     "text": "Contact:\na.b@example.com,\nbob@test.org;\nnone\nhere\nx@y.co\na.b@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr -dc '0-9\\n' < log",
+   "steps": [
+    {
+     "source": "tr -dc '0-9\\n' < log",
+     "exitCode": 0,
+     "text": "10001222026100000000011200812\n888822202610010000001140490\n100012220261002000000112004410\n10001222202611000000001150013\n8888222026110500000011200812\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "tr ',' '\\t' < orders.csv",
+   "steps": [
+    {
+     "source": "tr ',' '\\t' < orders.csv",
+     "exitCode": 0,
+     "text": "id\tcustomer\ttotal\n1\tasha\t120\n2\tben\t15.5\n3\tचित्रा\t300\n4\tasha\t7\n5\tÉmile\t15.5\n6\tben\t99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep apple fruit",
+   "steps": [
+    {
+     "source": "grep apple fruit",
+     "exitCode": 0,
+     "text": "apple\napple\napple\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -v apple fruit",
+   "steps": [
+    {
+     "source": "grep -v apple fruit",
+     "exitCode": 0,
+     "text": "pear\nPear\nfig\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -i PEAR fruit",
+   "steps": [
+    {
+     "source": "grep -i PEAR fruit",
+     "exitCode": 0,
+     "text": "pear\nPear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -c 500 log",
+   "steps": [
+    {
+     "source": "grep -c 500 log",
+     "exitCode": 0,
+     "text": "1\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -n p fruit",
+   "steps": [
+    {
+     "source": "grep -n p fruit",
+     "exitCode": 0,
+     "text": "1:pear\n2:apple\n5:apple\n6:apple\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -o '[0-9]*' left",
+   "steps": [
+    {
+     "source": "grep -o '[0-9]*' left",
+     "exitCode": 0,
+     "text": "1\n2\n4\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' mail.txt | sort -u",
+   "steps": [
+    {
+     "source": "grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' mail.txt",
+     "exitCode": 0,
+     "text": "a.b@example.com\nbob@test.org\nx@y.co\na.b@example.com\n"
+    },
+    {
+     "source": "sort -u",
+     "exitCode": 0,
+     "text": "a.b@example.com\nbob@test.org\nx@y.co\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -w the book.txt",
+   "steps": [
+    {
+     "source": "grep -w the book.txt",
+     "exitCode": 0,
+     "text": "It was the best of times, it was the worst of times,\nit was the age of wisdom… it was the age of foolishness,\nit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -x fig fruit",
+   "steps": [
+    {
+     "source": "grep -x fig fruit",
+     "exitCode": 0,
+     "text": "fig\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -E 'p{2}|fig' fruit",
+   "steps": [
+    {
+     "source": "grep -E 'p{2}|fig' fruit",
+     "exitCode": 0,
+     "text": "apple\nfig\napple\napple\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -F . sizes",
+   "steps": [
+    {
+     "source": "grep -F . sizes",
+     "exitCode": 0,
+     "text": "4.0K\t./a\n1.2M\t./b\n900K\t./c\n3G\t./d\n12\t./e\n1.1M\t./f\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -e pear -e fig fruit",
+   "steps": [
+    {
+     "source": "grep -e pear -e fig fruit",
+     "exitCode": 0,
+     "text": "pear\nfig\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -A1 -B1 none mail.txt",
+   "steps": [
+    {
+     "source": "grep -A1 -B1 none mail.txt",
+     "exitCode": 0,
+     "text": "Contact: a.b@example.com, bob@test.org;\nnone here\nx@y.co a.b@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -C 1 INFO app.log",
+   "steps": [
+    {
+     "source": "grep -C 1 INFO app.log",
+     "exitCode": 0,
+     "text": "[2026-12-22 10:00:01] ERROR db timeout\n[2026-12-22 10:00:02] INFO ok\n[2026-12-22 10:00:03] Error: disk full\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -m 1 apple fruit",
+   "steps": [
+    {
+     "source": "grep -m 1 apple fruit",
+     "exitCode": 0,
+     "text": "apple\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -q apple fruit",
+   "steps": [
+    {
+     "source": "grep -q apple fruit",
+     "exitCode": 0,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -l a fruit left",
+   "steps": [
+    {
+     "source": "grep -l a fruit left",
+     "exitCode": 0,
+     "text": "fruit\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -L apple fruit left",
+   "steps": [
+    {
+     "source": "grep -L apple fruit left",
+     "exitCode": 0,
+     "text": "left\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -h one left right",
+   "steps": [
+    {
+     "source": "grep -h one left right",
+     "exitCode": 0,
+     "text": "1 one\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep o left right",
+   "steps": [
+    {
+     "source": "grep o left right",
+     "exitCode": 0,
+     "text": "left:1 one\nleft:2 two\nleft:4 four\nright:1 uno\nright:4 cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -H one left",
+   "steps": [
+    {
+     "source": "grep -H one left",
+     "exitCode": 0,
+     "text": "left:1 one\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -vE '^$' fruit",
+   "steps": [
+    {
+     "source": "grep -vE '^$' fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -vi pear fruit",
+   "steps": [
+    {
+     "source": "grep -vi pear fruit",
+     "exitCode": 0,
+     "text": "apple\nfig\napple\napple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep nothing fruit",
+   "steps": [
+    {
+     "source": "grep nothing fruit",
+     "exitCode": 1,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -oP '\\w+(?=@)' mail.txt",
+   "steps": [
+    {
+     "source": "grep -oP '\\w+(?=@)' mail.txt",
+     "exitCode": 0,
+     "text": "b\nbob\nx\nb\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -oP '\\d+' left",
+   "steps": [
+    {
+     "source": "grep -oP '\\d+' left",
+     "exitCode": 0,
+     "text": "1\n2\n4\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep --color=never here mail.txt",
+   "steps": [
+    {
+     "source": "grep --color=never here mail.txt",
+     "exitCode": 0,
+     "text": "none here\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -v '^[[:space:]]*$' book.txt | cat -n",
+   "steps": [
+    {
+     "source": "grep -v '^[[:space:]]*$' book.txt",
+     "exitCode": 0,
+     "text": "It was the best of times, it was the worst of times,\nit was the age of wisdom… it was the age of foolishness,\nit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\nThe end\n"
+    },
+    {
+     "source": "cat -n",
+     "exitCode": 0,
+     "text": "     1\tIt was the best of times, it was the worst of times,\n     2\tit was the age of wisdom… it was the age of foolishness,\n     3\tit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n     4\tThe end\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep 'é\\|É' orders.csv",
+   "steps": [
+    {
+     "source": "grep 'é\\|É' orders.csv",
+     "exitCode": 0,
+     "text": "5,Émile,15.5\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 's/a/A/' fruit",
+   "steps": [
+    {
+     "source": "sed 's/a/A/' fruit",
+     "exitCode": 0,
+     "text": "peAr\nApple\nPeAr\nfig\nApple\nApple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 's/p/_/g' fruit",
+   "steps": [
+    {
+     "source": "sed 's/p/_/g' fruit",
+     "exitCode": 0,
+     "text": "_ear\na__le\nPear\nfig\na__le\na__le\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 's/P/_/gI' fruit",
+   "steps": [
+    {
+     "source": "sed 's/P/_/gI' fruit",
+     "exitCode": 0,
+     "text": "_ear\na__le\n_ear\nfig\na__le\na__le\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed -n '2,3p' fruit",
+   "steps": [
+    {
+     "source": "sed -n '2,3p' fruit",
+     "exitCode": 0,
+     "text": "apple\nPear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed -n '/fig/p' fruit",
+   "steps": [
+    {
+     "source": "sed -n '/fig/p' fruit",
+     "exitCode": 0,
+     "text": "fig\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed '/^$/d' book.txt",
+   "steps": [
+    {
+     "source": "sed '/^$/d' book.txt",
+     "exitCode": 0,
+     "text": "It was the best of times, it was the worst of times,\nit was the age of wisdom… it was the age of foolishness,\nit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n   \nThe end"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed '2d' fruit",
+   "steps": [
+    {
+     "source": "sed '2d' fruit",
+     "exitCode": 0,
+     "text": "pear\nPear\nfig\napple\napple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed '$d' fruit",
+   "steps": [
+    {
+     "source": "sed '$d' fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\napple\napple\n\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed -E 's/([a-z]+) ([a-z]+)/\\2 \\1/g' book.txt",
+   "steps": [
+    {
+     "source": "sed -E 's/([a-z]+) ([a-z]+)/\\2 \\1/g' book.txt",
+     "exitCode": 0,
+     "text": "Iwas t best the times of, was it worst the times of,\nwas it age the wisdom of… was it age the foolishness of,\n\n\nwas it epoch the belief of — was it नमस्ते 🙂 epoch the incredulity of.\n   \nTend he"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 's/\\bthe\\b/THE/gI' book.txt",
+   "steps": [
+    {
+     "source": "sed 's/\\bthe\\b/THE/gI' book.txt",
+     "exitCode": 0,
+     "text": "It was THE best of times, it was THE worst of times,\nit was THE age of wisdom… it was THE age of foolishness,\n\n\nit was THE epoch of belief — it was नमस्ते 🙂 THE epoch of incredulity.\n   \nTHE end"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed -e 's/a/1/' -e 's/e/2/' fruit",
+   "steps": [
+    {
+     "source": "sed -e 's/a/1/' -e 's/e/2/' fruit",
+     "exitCode": 0,
+     "text": "p21r\n1ppl2\nP21r\nfig\n1ppl2\n1ppl2\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 'y/abc/xyz/' fruit",
+   "steps": [
+    {
+     "source": "sed 'y/abc/xyz/' fruit",
+     "exitCode": 0,
+     "text": "pexr\nxpple\nPexr\nfig\nxpple\nxpple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed '1i\\header' mail.txt",
+   "steps": [
+    {
+     "source": "sed '1i\\header' mail.txt",
+     "exitCode": 0,
+     "text": "header\nContact: a.b@example.com, bob@test.org;\nnone here\nx@y.co a.b@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed '$a\\footer' mail.txt",
+   "steps": [
+    {
+     "source": "sed '$a\\footer' mail.txt",
+     "exitCode": 0,
+     "text": "Contact: a.b@example.com, bob@test.org;\nnone here\nx@y.co a.b@example.com\nfooter\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 3q fruit",
+   "steps": [
+    {
+     "source": "sed 3q fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed -n '$=' fruit",
+   "steps": [
+    {
+     "source": "sed -n '$=' fruit",
+     "exitCode": 0,
+     "text": "8\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 's/.*/[&]/' fruit",
+   "steps": [
+    {
+     "source": "sed 's/.*/[&]/' fruit",
+     "exitCode": 0,
+     "text": "[pear]\n[apple]\n[Pear]\n[fig]\n[apple]\n[apple]\n[]\n[fig]\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sed 'N;s/\\n/ /' left",
+   "steps": [
+    {
+     "source": "sed 'N;s/\\n/ /' left",
+     "exitCode": 0,
+     "text": "1 one 2 two\n4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{print $1}' log",
+   "steps": [
+    {
+     "source": "awk '{print $1}' log",
+     "exitCode": 0,
+     "text": "10.0.0.1\n8.8.8.8\n10.0.0.1\n10.0.0.12\n8.8.8.8\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{print $NF}' log",
+   "steps": [
+    {
+     "source": "awk '{print $NF}' log",
+     "exitCode": 0,
+     "text": "812\n90\n4410\n13\n812\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{print NR\": \"$0}' fruit",
+   "steps": [
+    {
+     "source": "awk '{print NR\": \"$0}' fruit",
+     "exitCode": 0,
+     "text": "1: pear\n2: apple\n3: Pear\n4: fig\n5: apple\n6: apple\n7: \n8: fig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk 'NR==2' fruit",
+   "steps": [
+    {
+     "source": "awk 'NR==2' fruit",
+     "exitCode": 0,
+     "text": "apple\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk 'NR>1' orders.csv",
+   "steps": [
+    {
+     "source": "awk 'NR>1' orders.csv",
+     "exitCode": 0,
+     "text": "1,asha,120\n2,ben,15.5\n3,चित्रा,300\n4,asha,7\n5,Émile,15.5\n6,ben,99\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk 'length($0)>20' book.txt | nl",
+   "steps": [
+    {
+     "source": "awk 'length($0)>20' book.txt",
+     "exitCode": 0,
+     "text": "It was the best of times, it was the worst of times,\nit was the age of wisdom… it was the age of foolishness,\nit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n"
+    },
+    {
+     "source": "nl",
+     "exitCode": 0,
+     "text": "     1\tIt was the best of times, it was the worst of times,\n     2\tit was the age of wisdom… it was the age of foolishness,\n     3\tit was the epoch of belief — it was नमस्ते 🙂 the epoch of incredulity.\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '!s[$0]++' fruit",
+   "steps": [
+    {
+     "source": "awk '!s[$0]++' fruit",
+     "exitCode": 0,
+     "text": "pear\napple\nPear\nfig\n\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F, 'NR>1 {s+=$3} END {print s}' orders.csv",
+   "steps": [
+    {
+     "source": "awk -F, 'NR>1 {s+=$3} END {print s}' orders.csv",
+     "exitCode": 0,
+     "text": "557\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F, 'NR>1 {a[$2]+=$3} END {for (k in a) print k, a[k]}' orders.csv | sort",
+   "steps": [
+    {
+     "source": "awk -F, 'NR>1 {a[$2]+=$3} END {for (k in a) print k, a[k]}' orders.csv",
+     "exitCode": 0,
+     "text": "Émile 15.5\nचित्रा 300\nasha 127\nben 114.5\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "asha 127\nben 114.5\nÉmile 15.5\nचित्रा 300\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F'[][]' '{print $2}' app.log",
+   "steps": [
+    {
+     "source": "awk -F'[][]' '{print $2}' app.log",
+     "exitCode": 0,
+     "text": "2026-12-22 10:00:01\n2026-12-22 10:00:02\n2026-12-22 10:00:03\n2026-12-22 10:00:04\n2026-12-22 10:00:05\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk -F: -v OFS=- '{print $1, $2}' app.log",
+   "steps": [
+    {
+     "source": "awk -F: -v OFS=- '{print $1, $2}' app.log",
+     "exitCode": 0,
+     "text": "[2026-12-22 10-00\n[2026-12-22 10-00\n[2026-12-22 10-00\n[2026-12-22 10-00\n[2026-12-22 10-00\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{printf \"%-10s|%5.2f\\n\", $1, $10/3}' log",
+   "steps": [
+    {
+     "source": "awk '{printf \"%-10s|%5.2f\\n\", $1, $10/3}' log",
+     "exitCode": 0,
+     "text": "10.0.0.1  |270.67\n8.8.8.8   |30.00\n10.0.0.1  |1470.00\n10.0.0.12 | 4.33\n8.8.8.8   |270.67\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{gsub(/[0-9]+/,\"#\"); print toupper(substr($0,1,30))}' log | uniq",
+   "steps": [
+    {
+     "source": "awk '{gsub(/[0-9]+/,\"#\"); print toupper(substr($0,1,30))}' log",
+     "exitCode": 0,
+     "text": "#.#.#.# - - [#/DEC/#:#:#:# +#]\n#.#.#.# - - [#/DEC/#:#:#:# +#]\n#.#.#.# - - [#/DEC/#:#:#:# +#]\n#.#.#.# - - [#/DEC/#:#:#:# +#]\n#.#.#.# - - [#/DEC/#:#:#:# +#]\n"
+    },
+    {
+     "source": "uniq",
+     "exitCode": 0,
+     "text": "#.#.#.# - - [#/DEC/#:#:#:# +#]\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk 'BEGIN{print sqrt(16),int(3.7),length(\"abc\"),substr(\"hello\",2,3)}'",
+   "steps": [
+    {
+     "source": "awk 'BEGIN{print sqrt(16),int(3.7),length(\"abc\"),substr(\"hello\",2,3)}'",
+     "exitCode": 0,
+     "text": "4 3 3 ell\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk 'BEGIN{print sin(0),exp(0),log(1),2^10,1e6,0.1+0.2,100000*100000,2**10}'",
+   "steps": [
+    {
+     "source": "awk 'BEGIN{print sin(0),exp(0),log(1),2^10,1e6,0.1+0.2,100000*100000,2**10}'",
+     "exitCode": 0,
+     "text": "0 1 0 1024 1000000 0.3 10000000000 1024\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk 'BEGIN{printf \"%05d %x %e %s\\n\",42,255,1234.5,\"a\"}'",
+   "steps": [
+    {
+     "source": "awk 'BEGIN{printf \"%05d %x %e %s\\n\",42,255,1234.5,\"a\"}'",
+     "exitCode": 0,
+     "text": "00042 ff 1.234500e+03 a\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{n=split($0,p,\",\"); print n, p[1]}' orders.csv",
+   "steps": [
+    {
+     "source": "awk '{n=split($0,p,\",\"); print n, p[1]}' orders.csv",
+     "exitCode": 0,
+     "text": "3 id\n3 1\n3 2\n3 3\n3 4\n3 5\n3 6\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '/INFO/,/WARN/' app.log",
+   "steps": [
+    {
+     "source": "awk '/INFO/,/WARN/' app.log",
+     "exitCode": 0,
+     "text": "[2026-12-22 10:00:02] INFO ok\n[2026-12-22 10:00:03] Error: disk full\n[2026-12-22 10:00:04] WARN slow\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{sub(/a/,\"b\")} 1' fruit",
+   "steps": [
+    {
+     "source": "awk '{sub(/a/,\"b\")} 1' fruit",
+     "exitCode": 0,
+     "text": "pebr\nbpple\nPebr\nfig\nbpple\nbpple\n\nfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{print length($0), index($0,\"e\"), match($0,/p+/)}' orders.csv",
+   "steps": [
+    {
+     "source": "awk '{print length($0), index($0,\"e\"), match($0,/p+/)}' orders.csv",
+     "exitCode": 0,
+     "text": "17 10 0\n10 0 0\n10 4 0\n12 0 0\n8 0 0\n12 7 0\n8 4 0\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "awk '{$1=\"\"; print}' left",
+   "steps": [
+    {
+     "source": "awk '{$1=\"\"; print}' left",
+     "exitCode": 0,
+     "text": " one\n two\n four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc fruit",
+   "steps": [
+    {
+     "source": "wc fruit",
+     "exitCode": 0,
+     "text": " 8  7 37 fruit\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc -l fruit",
+   "steps": [
+    {
+     "source": "wc -l fruit",
+     "exitCode": 0,
+     "text": "8 fruit\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc -w book.txt",
+   "steps": [
+    {
+     "source": "wc -w book.txt",
+     "exitCode": 0,
+     "text": "41 book.txt\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc -c < book.txt",
+   "steps": [
+    {
+     "source": "wc -c < book.txt",
+     "exitCode": 0,
+     "text": "213\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc -m < book.txt",
+   "steps": [
+    {
+     "source": "wc -m < book.txt",
+     "exitCode": 0,
+     "text": "194\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc -L fruit",
+   "steps": [
+    {
+     "source": "wc -L fruit",
+     "exitCode": 0,
+     "text": "5 fruit\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "wc -l app.log mail.txt",
+   "steps": [
+    {
+     "source": "wc -l app.log mail.txt",
+     "exitCode": 0,
+     "text": "  5 app.log\n  3 mail.txt\n  8 total\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "paste left right",
+   "steps": [
+    {
+     "source": "paste left right",
+     "exitCode": 0,
+     "text": "1 one\t1 uno\n2 two\t3 tres\n4 four\t4 cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "paste -d, left right",
+   "steps": [
+    {
+     "source": "paste -d, left right",
+     "exitCode": 0,
+     "text": "1 one,1 uno\n2 two,3 tres\n4 four,4 cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "paste -sd, mail.txt",
+   "steps": [
+    {
+     "source": "paste -sd, mail.txt",
+     "exitCode": 0,
+     "text": "Contact: a.b@example.com, bob@test.org;,none here,x@y.co a.b@example.com\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "paste -s left",
+   "steps": [
+    {
+     "source": "paste -s left",
+     "exitCode": 0,
+     "text": "1 one\t2 two\t4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "paste - - < fruit",
+   "steps": [
+    {
+     "source": "paste - - < fruit",
+     "exitCode": 0,
+     "text": "pear\tapple\nPear\tfig\napple\tapple\n\tfig\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "join left right",
+   "steps": [
+    {
+     "source": "join left right",
+     "exitCode": 0,
+     "text": "1 one uno\n4 four cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "join -a1 left right",
+   "steps": [
+    {
+     "source": "join -a1 left right",
+     "exitCode": 0,
+     "text": "1 one uno\n2 two\n4 four cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "join -v 1 left right",
+   "steps": [
+    {
+     "source": "join -v 1 left right",
+     "exitCode": 0,
+     "text": "2 two\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "comm left right",
+   "steps": [
+    {
+     "source": "comm left right",
+     "exitCode": 0,
+     "text": "1 one\n\t1 uno\n2 two\n\t3 tres\n\t4 cuatro\n4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "comm -12 left right",
+   "steps": [
+    {
+     "source": "comm -12 left right",
+     "exitCode": 0,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "pipeline": "comm -23 left right",
+   "steps": [
+    {
+     "source": "comm -23 left right",
+     "exitCode": 0,
+     "text": "1 one\n2 two\n4 four\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "diff left right",
+   "steps": [
+    {
+     "source": "diff left right",
+     "exitCode": 1,
+     "text": "1,3c1,3\n< 1 one\n< 2 two\n< 4 four\n---\n> 1 uno\n> 3 tres\n> 4 cuatro\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "diff -u left left",
+   "steps": [
+    {
+     "source": "diff -u left left",
+     "exitCode": 0,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 5",
+   "steps": [
+    {
+     "source": "seq 5",
+     "exitCode": 0,
+     "text": "1\n2\n3\n4\n5\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 2 5",
+   "steps": [
+    {
+     "source": "seq 2 5",
+     "exitCode": 0,
+     "text": "2\n3\n4\n5\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 1 2 9",
+   "steps": [
+    {
+     "source": "seq 1 2 9",
+     "exitCode": 0,
+     "text": "1\n3\n5\n7\n9\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq -w 8 11",
+   "steps": [
+    {
+     "source": "seq -w 8 11",
+     "exitCode": 0,
+     "text": "08\n09\n10\n11\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq -s, 3",
+   "steps": [
+    {
+     "source": "seq -s, 3",
+     "exitCode": 0,
+     "text": "1,2,3\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 10 | awk '{s+=$1} END{print s/3}'",
+   "steps": [
+    {
+     "source": "seq 10",
+     "exitCode": 0,
+     "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n"
+    },
+    {
+     "source": "awk '{s+=$1} END{print s/3}'",
+     "exitCode": 0,
+     "text": "18.3333\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 3 | xargs",
+   "steps": [
+    {
+     "source": "seq 3",
+     "exitCode": 0,
+     "text": "1\n2\n3\n"
+    },
+    {
+     "source": "xargs",
+     "exitCode": 0,
+     "text": "1 2 3\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 3 | xargs -n1 echo n",
+   "steps": [
+    {
+     "source": "seq 3",
+     "exitCode": 0,
+     "text": "1\n2\n3\n"
+    },
+    {
+     "source": "xargs -n1 echo n",
+     "exitCode": 0,
+     "text": "n 1\nn 2\nn 3\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 3 | xargs -I{} echo 'item {}'",
+   "steps": [
+    {
+     "source": "seq 3",
+     "exitCode": 0,
+     "text": "1\n2\n3\n"
+    },
+    {
+     "source": "xargs -I{} echo 'item {}'",
+     "exitCode": 0,
+     "text": "item 1\nitem 2\nitem 3\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 3 | tee /tmp/x",
+   "steps": [
+    {
+     "source": "seq 3",
+     "exitCode": 0,
+     "text": "1\n2\n3\n"
+    },
+    {
+     "source": "tee /tmp/x",
+     "exitCode": 0,
+     "text": "1\n2\n3\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "seq 5 | shuf -n 0",
+   "steps": [
+    {
+     "source": "seq 5",
+     "exitCode": 0,
+     "text": "1\n2\n3\n4\n5\n"
+    },
+    {
+     "source": "shuf -n 0",
+     "exitCode": 0,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "pipeline": "expand tabs",
+   "steps": [
+    {
+     "source": "expand tabs",
+     "exitCode": 0,
+     "text": "a       b       c\nlonger  x       y\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "fold -w 20 mail.txt",
+   "steps": [
+    {
+     "source": "fold -w 20 mail.txt",
+     "exitCode": 0,
+     "text": "Contact: a.b@example\n.com, bob@test.org;\nnone here\nx@y.co a.b@example.c\nom\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "column -t sizes",
+   "steps": [
+    {
+     "source": "column -t sizes",
+     "exitCode": 0,
+     "text": "4.0K  ./a\n1.2M  ./b\n900K  ./c\n3G    ./d\n12    ./e\n1.1M  ./f\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "echo a b",
+   "steps": [
+    {
+     "source": "echo a b",
+     "exitCode": 0,
+     "text": "a b\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "echo -n a",
+   "steps": [
+    {
+     "source": "echo -n a",
+     "exitCode": 0,
+     "text": "a"
+    }
+   ]
+  },
+  {
+   "pipeline": "echo -e 'a\\tb'",
+   "steps": [
+    {
+     "source": "echo -e 'a\\tb'",
+     "exitCode": 0,
+     "text": "a\tb\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "printf '%s\\n' a b",
+   "steps": [
+    {
+     "source": "printf '%s\\n' a b",
+     "exitCode": 0,
+     "text": "a\nb\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "printf '%03d %.2f\\n' 7 3.14159",
+   "steps": [
+    {
+     "source": "printf '%03d %.2f\\n' 7 3.14159",
+     "exitCode": 0,
+     "text": "007 3.14\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "basename /a/b.txt .txt",
+   "steps": [
+    {
+     "source": "basename /a/b.txt .txt",
+     "exitCode": 0,
+     "text": "b\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "dirname /a/b.txt",
+   "steps": [
+    {
+     "source": "dirname /a/b.txt",
+     "exitCode": 0,
+     "text": "/a\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "base64 fruit",
+   "steps": [
+    {
+     "source": "base64 fruit",
+     "exitCode": 0,
+     "text": "cGVhcgphcHBsZQpQZWFyCmZpZwphcHBsZQphcHBsZQoKZmlnCg==\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "echo aGkK | base64 -d",
+   "steps": [
+    {
+     "source": "echo aGkK",
+     "exitCode": 0,
+     "text": "aGkK\n"
+    },
+    {
+     "source": "base64 -d",
+     "exitCode": 0,
+     "text": "hi\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "md5sum fruit",
+   "steps": [
+    {
+     "source": "md5sum fruit",
+     "exitCode": 0,
+     "text": "b9fb32301efff1283a2839331b550bec  fruit\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "sha256sum fruit",
+   "steps": [
+    {
+     "source": "sha256sum fruit",
+     "exitCode": 0,
+     "text": "b740a2e3ac77c6a09bc131136689aff1f42e63776366dd96f4b7941fda3890e4  fruit\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "find . -name 'mail*' | sort",
+   "steps": [
+    {
+     "source": "find . -name 'mail*'",
+     "exitCode": 0,
+     "text": "./mail.txt\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "./mail.txt\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "ls",
+   "steps": [
+    {
+     "source": "ls",
+     "exitCode": 0,
+     "text": "app.log\nbook.txt\ndata.json\nfruit\nleft\nlog\nmail.txt\nmonths\norders.csv\nright\nsizes\ntabs\nwindows.txt\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq . data.json",
+   "steps": [
+    {
+     "source": "jq . data.json",
+     "exitCode": 0,
+     "text": "{\n  \"items\": [\n    {\n      \"n\": \"x\",\n      \"v\": 3\n    },\n    {\n      \"n\": \"y\",\n      \"v\": 10\n    }\n  ],\n  \"ok\": true\n}\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq -r '.items[]|.n' data.json",
+   "steps": [
+    {
+     "source": "jq -r '.items[]|.n' data.json",
+     "exitCode": 0,
+     "text": "x\ny\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq -c '.items[]' data.json",
+   "steps": [
+    {
+     "source": "jq -c '.items[]' data.json",
+     "exitCode": 0,
+     "text": "{\"n\":\"x\",\"v\":3}\n{\"n\":\"y\",\"v\":10}\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq '.items | map(.v) | add' data.json",
+   "steps": [
+    {
+     "source": "jq '.items | map(.v) | add' data.json",
+     "exitCode": 0,
+     "text": "13\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq -r '.items[] | [.n, .v] | @csv' data.json",
+   "steps": [
+    {
+     "source": "jq -r '.items[] | [.n, .v] | @csv' data.json",
+     "exitCode": 0,
+     "text": "\"x\",3\n\"y\",10\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq -s length data.json",
+   "steps": [
+    {
+     "source": "jq -s length data.json",
+     "exitCode": 0,
+     "text": "1\n"
+    }
+   ]
+  }
+ ]
+}

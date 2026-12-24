@@ -1,0 +1,1 @@
+cat /tmp/work/results.txt; S=/tmp/work; grep -A16 "Error:" $S/ci5.log | head -40; cd /home/me/project; git ls-files -co --exclude-standard | while read -r f; do cmp -s "$f" "$S/ci/$f" || echo "differs: $f"; done; docker ps -a --format '{{.Names}}' | grep -i my-; git log --oneline | head -2
