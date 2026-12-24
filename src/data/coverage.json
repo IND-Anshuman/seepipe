@@ -1,0 +1,494 @@
+{
+ "sort": {
+  "options": [
+   "-M",
+   "-V",
+   "-b",
+   "-c",
+   "-d",
+   "-f",
+   "-g",
+   "-h",
+   "-k",
+   "-k:M",
+   "-k:n",
+   "-k:nr",
+   "-n",
+   "-r",
+   "-s",
+   "-t",
+   "-u",
+   "-z"
+  ],
+  "exact": [
+   "LC_ALL=C sort orders.csv",
+   "sort",
+   "sort -M mail.txt",
+   "sort -V months",
+   "sort -b fruit",
+   "sort -c fruit",
+   "sort -d mail.txt",
+   "sort -f fruit",
+   "sort -g orders.csv",
+   "sort -h sizes",
+   "sort -k2 sizes",
+   "sort -k2,2 -k1,1nr sizes",
+   "sort -k2M months",
+   "sort -n right",
+   "sort -nr right",
+   "sort -r fruit",
+   "sort -rh sizes",
+   "sort -rh sizes.txt",
+   "sort -rn",
+   "sort -rn right",
+   "sort -s -k1,1 log",
+   "sort -t , -k 3 -n orders.csv",
+   "sort -t, -k2,2 -k3,3n orders.csv",
+   "sort -t, -k3,3nr",
+   "sort -t, -k3,3nr orders.csv",
+   "sort -u",
+   "sort -u -k1,1 log",
+   "sort -u fruit",
+   "sort -z fruit",
+   "sort book.txt",
+   "sort fruit",
+   "sort names.txt",
+   "sort windows.txt"
+  ]
+ },
+ "awk": {
+  "options": [
+   "-F",
+   "-v"
+  ],
+  "exact": [
+   "awk '!s[$0]++' fruit",
+   "awk '!seen[$0]++'",
+   "awk '/INFO/,/WARN/' app.log",
+   "awk 'BEGIN{print sin(0),exp(0),log(1),2^10,1e6,0.1+0.2,100000*100000,2**10}'",
+   "awk 'BEGIN{print sqrt(16),int(3.7),length(\"abc\"),substr(\"hello\",2,3)}'",
+   "awk 'BEGIN{printf \"%05d %x %e %s\\n\",42,255,1234.5,\"a\"}'",
+   "awk 'NR==2' fruit",
+   "awk 'NR>1' orders.csv",
+   "awk 'length($0)>20' book.txt",
+   "awk '{ total += $1 } END { print total }'",
+   "awk '{$1=\"\"; print}' left",
+   "awk '{gsub(/[0-9]+/,\"#\"); print toupper(substr($0,1,30))}' log",
+   "awk '{n=split($0,p,\",\"); print n, p[1]}' orders.csv",
+   "awk '{print $1}' log",
+   "awk '{print $3, $2}' requests.log",
+   "awk '{print $9}' access.log",
+   "awk '{print $NF}' log",
+   "awk '{print NR\": \"$0}' fruit",
+   "awk '{print length($0), index($0,\"e\"), match($0,/p+/)}' orders.csv",
+   "awk '{printf \"%-10s|%5.2f\\n\", $1, $10/3}' log",
+   "awk '{s+=$1} END{print s/3}'",
+   "awk '{sub(/a/,\"b\")} 1' fruit",
+   "awk -F'[][]' '{print $2}' app.log",
+   "awk -F, '$1 != name { if (name) print name, sum; name = $1; sum = 0 } { sum += $3 } END { print name, sum }'",
+   "awk -F, '$3 > 100 {print $1}' orders.csv",
+   "awk -F, '$3 > 300' orders.csv",
+   "awk -F, 'NR > 1 && $2 != $3 { print $1 \": \" $3 - $2 }' stock.csv",
+   "awk -F, 'NR>1 {s+=$3} END {print s}' orders.csv",
+   "awk -F: -v OFS=- '{print $1, $2}' app.log"
+  ]
+ },
+ "base64": {
+  "options": [
+   "-d"
+  ],
+  "exact": [
+   "base64 -d",
+   "base64 fruit"
+  ]
+ },
+ "basename": {
+  "options": [],
+  "exact": [
+   "basename /a/b.txt .txt"
+  ]
+ },
+ "cat": {
+  "options": [
+   "-A",
+   "-E",
+   "-T",
+   "-b",
+   "-n",
+   "-s"
+  ],
+  "exact": [
+   "cat - left < right",
+   "cat -A",
+   "cat -A windows.txt",
+   "cat -E tabs",
+   "cat -T tabs",
+   "cat -b book.txt",
+   "cat -n",
+   "cat -n book.txt",
+   "cat -s book.txt",
+   "cat access.log",
+   "cat fruit left",
+   "cat log",
+   "cat names.txt"
+  ]
+ },
+ "comm": {
+  "options": [
+   "-1",
+   "-2",
+   "-3"
+  ],
+  "exact": [
+   "comm -12 left right",
+   "comm -23 left right",
+   "comm left right"
+  ]
+ },
+ "cut": {
+  "options": [
+   "--complement",
+   "--output-delimiter",
+   "-b",
+   "-c",
+   "-d",
+   "-f",
+   "-s"
+  ],
+  "exact": [
+   "cut --complement -d, -f1 orders.csv",
+   "cut -b1-3 fruit",
+   "cut -c1-3 fruit",
+   "cut -d' ' -f1",
+   "cut -d' ' -f2-",
+   "cut -d, -f1,3",
+   "cut -d, -f1,3 --output-delimiter=: orders.csv",
+   "cut -d, -f1,3 orders.csv",
+   "cut -d, -f2- orders.csv",
+   "cut -d, -f3",
+   "cut -d: -f2 access.log",
+   "cut -f2 tabs",
+   "cut -s -d, -f2 mail.txt"
+  ]
+ },
+ "diff": {
+  "options": [
+   "-u"
+  ],
+  "exact": [
+   "diff -u left left",
+   "diff left right"
+  ]
+ },
+ "dirname": {
+  "options": [],
+  "exact": [
+   "dirname /a/b.txt"
+  ]
+ },
+ "echo": {
+  "options": [
+   "-e",
+   "-n"
+  ],
+  "exact": [
+   "echo -e 'a\\tb'",
+   "echo -n a",
+   "echo a b",
+   "echo aGkK"
+  ]
+ },
+ "find": {
+  "options": [
+   "-a",
+   "-e",
+   "-m",
+   "-n"
+  ],
+  "exact": [
+   "find . -name 'mail*'"
+  ]
+ },
+ "grep": {
+  "options": [
+   "--color",
+   "-A",
+   "-B",
+   "-C",
+   "-E",
+   "-F",
+   "-H",
+   "-L",
+   "-P",
+   "-c",
+   "-e",
+   "-h",
+   "-i",
+   "-l",
+   "-m",
+   "-n",
+   "-o",
+   "-q",
+   "-v",
+   "-w",
+   "-x"
+  ],
+  "exact": [
+   "grep '^server'",
+   "grep 'é\\|É' orders.csv",
+   "grep --color=never here mail.txt",
+   "grep -A1 -B1 none mail.txt",
+   "grep -B 2 -A 1 CRASH app.log",
+   "grep -C 1 INFO app.log",
+   "grep -E 'p{2}|fig' fruit",
+   "grep -F . sizes",
+   "grep -H one left",
+   "grep -L apple fruit left",
+   "grep -c 500 log",
+   "grep -e pear -e fig fruit",
+   "grep -h one left right",
+   "grep -i PEAR fruit",
+   "grep -i error app.log",
+   "grep -l a fruit left",
+   "grep -m 1 apple fruit",
+   "grep -n p fruit",
+   "grep -o '[0-9]*' left",
+   "grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' mail.txt",
+   "grep -oE '[[:alnum:]._+-]+@[[:alnum:].-]+' contacts.txt",
+   "grep -oP '\\d+' left",
+   "grep -q apple fruit",
+   "grep -v '^[[:space:]]*$' book.txt",
+   "grep -v '^[[:space:]]*$' notes.txt",
+   "grep -v apple fruit",
+   "grep -vE '^$' fruit",
+   "grep -vi pear fruit",
+   "grep -w the book.txt",
+   "grep -x fig fruit",
+   "grep ERROR app.log",
+   "grep apple fruit",
+   "grep nothing fruit",
+   "grep o left right"
+  ]
+ },
+ "head": {
+  "options": [
+   "-c",
+   "-n"
+  ],
+  "exact": [
+   "head",
+   "head -2",
+   "head -3",
+   "head -3 fruit",
+   "head -4 codes.txt",
+   "head -5",
+   "head -c 40 book.txt",
+   "head -n -2 fruit",
+   "head -n 2 fruit",
+   "head fruit"
+  ]
+ },
+ "jq": {
+  "options": [
+   "-c",
+   "-r",
+   "-s"
+  ],
+  "exact": [
+   "jq '.items | map(.v) | add' data.json",
+   "jq -c '.items[]' data.json",
+   "jq -r '.items[] | [.n, .v] | @csv' data.json",
+   "jq -r '.items[]|.n' data.json",
+   "jq -r '.users[] | select(.active) | .name + \" \" + .city' users.json",
+   "jq -s length data.json",
+   "jq . data.json"
+  ]
+ },
+ "ls": {
+  "options": [],
+  "exact": [
+   "ls"
+  ]
+ },
+ "md5sum": {
+  "options": [],
+  "exact": [
+   "md5sum fruit"
+  ]
+ },
+ "nl": {
+  "options": [
+   "-b"
+  ],
+  "exact": [
+   "nl",
+   "nl -ba fruit",
+   "nl book.txt"
+  ]
+ },
+ "paste": {
+  "options": [
+   "-d",
+   "-s"
+  ],
+  "exact": [
+   "paste - - < fruit",
+   "paste -d, left right",
+   "paste -s left",
+   "paste -sd, mail.txt",
+   "paste left right"
+  ]
+ },
+ "printf": {
+  "options": [],
+  "exact": [
+   "printf '%03d %.2f\\n' 7 3.14159",
+   "printf '%s\\n' a b"
+  ]
+ },
+ "sed": {
+  "options": [
+   "-E",
+   "-e",
+   "-n"
+  ],
+  "exact": [
+   "sed '$a\\footer' mail.txt",
+   "sed '$d' fruit",
+   "sed '/^$/d' book.txt",
+   "sed '/^server/s/http:/https:/' settings.txt",
+   "sed '1i\\header' mail.txt",
+   "sed '2d' fruit",
+   "sed 'N;s/\\n/ /' left",
+   "sed 's/.*/[&]/' fruit",
+   "sed 's/P/_/gI' fruit",
+   "sed 's/\\bthe\\b/THE/gI' book.txt",
+   "sed 's/^\\[[^]]*\\] //'",
+   "sed 's/a/A/' fruit",
+   "sed 's/p/_/g' fruit",
+   "sed 'y/abc/xyz/' fruit",
+   "sed -E 's/([a-z]+) ([a-z]+)/\\2 \\1/g' book.txt",
+   "sed -e 's/a/1/' -e 's/e/2/' fruit",
+   "sed -n '$=' fruit",
+   "sed -n '/fig/p' fruit",
+   "sed -n '2,3p' fruit",
+   "sed 3q fruit"
+  ]
+ },
+ "seq": {
+  "options": [
+   "-s",
+   "-w"
+  ],
+  "exact": [
+   "seq -s, 3",
+   "seq -w 8 11",
+   "seq 1 2 9",
+   "seq 10",
+   "seq 2 5",
+   "seq 3",
+   "seq 5"
+  ]
+ },
+ "sha256sum": {
+  "options": [],
+  "exact": [
+   "sha256sum fruit"
+  ]
+ },
+ "tail": {
+  "options": [
+   "-c",
+   "-n"
+  ],
+  "exact": [
+   "tail -3 fruit",
+   "tail -c 5 fruit",
+   "tail -n +2 orders.csv",
+   "tail -n +3 fruit",
+   "tail -n 2 fruit",
+   "tail fruit"
+  ]
+ },
+ "tee": {
+  "options": [],
+  "exact": [
+   "tee /tmp/x"
+  ]
+ },
+ "tr": {
+  "options": [
+   "-c",
+   "-d",
+   "-s"
+  ],
+  "exact": [
+   "tr ',' '\\t' < orders.csv",
+   "tr 'A-Z' 'a-z'",
+   "tr '[:lower:]' '[:upper:]' < mail.txt",
+   "tr '[:upper:]' '[:lower:]'",
+   "tr 'a-z' 'A-Z' < book.txt",
+   "tr -cs 'A-Za-z' '\\n' < book.txt",
+   "tr -d '\\n' < fruit",
+   "tr -d '\\r' < windows.txt",
+   "tr -dc '0-9\\n' < log",
+   "tr -s ' ' '\\n' < mail.txt",
+   "tr -s 'p' < fruit"
+  ]
+ },
+ "uniq": {
+  "options": [
+   "-D",
+   "-c",
+   "-d",
+   "-f",
+   "-i",
+   "-s",
+   "-u",
+   "-w"
+  ],
+  "exact": [
+   "uniq",
+   "uniq -D",
+   "uniq -c",
+   "uniq -ci",
+   "uniq -d",
+   "uniq -f1 -c log",
+   "uniq -i",
+   "uniq -s 2 left",
+   "uniq -u",
+   "uniq -w 1 log",
+   "uniq fruit"
+  ]
+ },
+ "wc": {
+  "options": [
+   "-L",
+   "-c",
+   "-l",
+   "-m",
+   "-w"
+  ],
+  "exact": [
+   "wc -L fruit",
+   "wc -c < book.txt",
+   "wc -l",
+   "wc -l app.log mail.txt",
+   "wc -l fruit",
+   "wc -m < book.txt",
+   "wc -w book.txt",
+   "wc fruit"
+  ]
+ },
+ "xargs": {
+  "options": [
+   "-I",
+   "-n"
+  ],
+  "exact": [
+   "xargs",
+   "xargs -I{} echo 'item {}'",
+   "xargs -n1 echo n"
+  ]
+ }
+}

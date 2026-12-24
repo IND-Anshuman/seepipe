@@ -1,0 +1,93 @@
+[
+  {
+    "command": "awk",
+    "pattern": "for\\s*\\(\\s*\\w+\\s+in\\b",
+    "kind": "different",
+    "explanation": "awk does not promise an order for `for (k in a)`. seepipe prints the same lines, but GNU may print them in another order. Add `| sort` to get the same order everywhere.",
+    "steps": [
+      "awk -F, 'NR>1 {a[$2]+=$3} END {for (k in a) print k, a[k]}' orders.csv"
+    ]
+  },
+  {
+    "command": "cut",
+    "pattern": "\\s(-c|--characters)",
+    "kind": "different",
+    "explanation": "`cut -c` counts letters in seepipe. GNU counts bytes, so it can cut a letter such as é or च in half. English text gives the same result.",
+    "steps": [
+      "cut -c1-5 orders.csv"
+    ]
+  },
+  {
+    "command": "find",
+    "kind": "different",
+    "explanation": "`find` lists files in the order the disk stores them, which is different on every computer. seepipe lists them by name. Add `| sort` to get the same order everywhere.",
+    "steps": []
+  },
+  {
+    "command": "grep",
+    "pattern": "\\s-\\w*P.*\\(\\?[=!<]",
+    "kind": "unsupported",
+    "explanation": "`grep -P` works for simple patterns, but not for ones that look ahead or behind, such as `(?=…)`.",
+    "steps": [
+      "grep -oP '\\w+(?=@)' mail.txt"
+    ]
+  },
+  {
+    "command": "tac",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `tac`, which prints lines in reverse order.",
+    "steps": [
+      "tac fruit"
+    ]
+  },
+  {
+    "command": "rev",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `rev`, which reverses the letters of each line.",
+    "steps": [
+      "rev mail.txt"
+    ]
+  },
+  {
+    "command": "join",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `join`, which combines two files by a shared column.",
+    "steps": [
+      "join left right",
+      "join -a1 left right",
+      "join -v 1 left right"
+    ]
+  },
+  {
+    "command": "shuf",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `shuf`, which mixes lines at random.",
+    "steps": [
+      "shuf -n 0"
+    ]
+  },
+  {
+    "command": "expand",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `expand`, which turns tabs into spaces.",
+    "steps": [
+      "expand tabs"
+    ]
+  },
+  {
+    "command": "fold",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `fold`, which breaks long lines.",
+    "steps": [
+      "fold -w 20 mail.txt"
+    ]
+  },
+  {
+    "command": "column",
+    "kind": "unsupported",
+    "explanation": "seepipe does not have `column`, which lines up columns.",
+    "steps": [
+      "column -t sizes"
+    ]
+  }
+]
