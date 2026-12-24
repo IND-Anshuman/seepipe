@@ -1,0 +1,4 @@
+{
+  "awk -F, 'NR>1 {a[$1]+=$3} END {for (k in a) print k, a[k]}' orders.csv": "awk does not define the order of `for (k in a)`. The lines are the same in a different order.",
+  "cut -c1-5 orders.csv": "psh counts characters. GNU counts bytes, which can cut a non-English letter in half."
+}
