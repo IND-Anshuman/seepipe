@@ -54,8 +54,8 @@ Approving this plan accepts all three unless you say otherwise.
 
 ### Added on 24 December 2026: commands from an AI
 
-In one Claude Code log, 305 shell commands held 583 pipelines, but only 7 were a single pipeline, which is
-all that seepipe accepted. It is one session, so the numbers are a hint.
+In one Claude Code log, 275 shell commands held 533 pipelines, but only 7 were a single pipeline, which is
+all that seepipe accepted. With pasted text, 454 of the 533 can run. It is one session, so the numbers are a hint.
 
 | Feature | Rules |
 |---|---|
@@ -89,7 +89,7 @@ Decisions made with this update:
 | 1.1 | `>`, `&&`, `;`, `$(…)`, with a view of the files a command would change | People checking AI-written commands | The refusal message is a common complaint |
 | 1.2 | **Portability warnings:** "this `sed -i` fails on macOS" | Anyone who writes scripts; one rule per file, so easy to contribute | 5 or more outside contributors, or repeated requests |
 | 1.3 | **Embed on other sites:** `<see-pipe>` in blogs, docs and courses | Teachers and writers, who bring readers | Someone asks to embed it |
-| 2.0 | **Command-line version in Rust** using the real tools, opening the same view | Daily terminal users | 500 stars. pipespy is already here, so talk to its author first |
+| ~~2.0~~ | ~~Command-line version in Rust~~ | | Replaced by the live version, Phase 4b |
 | 2.1 | `@seepipe/core` on npm, and a documented trace file format | Tool and agent builders | Two separate requests |
 
 Portability warnings are the strongest growth idea: useful daily, easy to contribute to, and not covered
@@ -368,9 +368,11 @@ Changes made while building it:
 1. First check: five real AI commands, chosen by you and cleaned of private data. **Nothing is built unless the
    parser finds the right pipelines in at least four.**
 2. Paste a whole script: the list, the three labels, and pasting the first step's output. **Built.**
-3. Descriptions in `data/tools/`, and five new examples.
-4. Open a log. The reader is separate from the other code, in `src/sessions/`.
-5. Sharing asks first when the text came from a log.
+3. Descriptions in `data/tools/`, and five new examples. **Built.** Programs come first that were most common in one
+   real log.
+4. Open a log. The reader is separate from the other code, in `src/sessions/`. **Built.**
+5. Sharing asks first when the text came from a log. **Built.** It asks as long as a log is open, and shows
+   everything that the link would hold.
 
 Tests also cover heredocs, `|` inside quoted Python code, very long scripts, damaged logs, an unknown log
 format, and that nothing from a log enters a link without a clear yes.
@@ -378,9 +380,16 @@ format, and that nothing from a log enters a link without a clear yes.
 **Done when**
 
 - [x] The parser finds the right pipelines in at least four of the five commands. It was right in all five.
-- [ ] You can open one of your own logs, find a "Needs text" pipeline, paste its input and see every step.
+- [x] You can open one of your own logs, find a "Needs text" pipeline, paste its input and see every step.
+  You confirmed this on 25 December 2026.
 
 If logs take more than two days, launch with pasted scripts only, and say so.
+
+### Phase 4b: the live version
+
+Decided on 25 December 2026: seepipe shows an agent's commands while it works, as the npm package `seepipe`. The
+website stays as the demo. The design, the evidence and the open points are in [live.md](live.md). This replaces
+version 2.0 in the table above.
 
 ### Phase 5: launch files
 
@@ -425,4 +434,4 @@ stars and fewer than three issues or pull requests from strangers.
 
 ## 9. Next step
 
-You choose the five commands for the first check of Phase 4. I then run that check, and build only if it passes.
+The live version is built. What is left before the launch is in [live.md](live.md), section 9, and in Phase 5.
