@@ -8,15 +8,17 @@
 here="${BASH_SOURCE[0]%/*}" shell="$BASH" changed="" beat=0 port="" key="" wait=0.3
 [[ $1 == *shell-snapshots/snapshot-zsh-* ]] && command -v zsh > /dev/null && shell="$(command -v zsh)"
 [ "${BASH_VERSINFO[0]}" -lt 4 ] && wait=1 # the Bash of macOS has no parts of a second
-# Saves at most 1 MB of a step. With stdbuf, lines are saved at once. macOS does not have it, and there they are saved
-# when the step ends. In a loop, each round adds its lines, until seepipe says that the copy is full.
+# Saves at most 1 MB of a step. With stdbuf, lines are saved at once. On macOS they are saved when the step ends, also
+# with stdbuf. In a loop, each round adds its lines, until seepipe says that the copy is full.
 limit='head -c 1000000'
 command -v stdbuf > /dev/null && limit='stdbuf -o0 head -c 1000000'
 printf -v now '%(%s)T' -1 2> /dev/null || now="$(date +%s)"
 
 # A running seepipe writes the time here every second. Asking a closed one would take 2 seconds on Windows.
 [ -r "$here/running" ] && read -r beat port key < "$here/running"
-if [[ $beat =~ ^[0-9]+$ && $port =~ ^[0-9]+$ && $here =~ ^[A-Za-z0-9/._\ -]+$ ]] && [ $((now - beat)) -le 3 ] && { exec 3<> "/dev/tcp/127.0.0.1/$port"; } 2> /dev/null; then
+# The Bash of macOS does not know |& and would show the added text in its error.
+[[ ${BASH_VERSINFO[0]} -lt 4 && $shell == "$BASH" && $1 == *'|&'* ]] && beat=0
+if [[ $beat =~ ^[0-9]+$ && $port =~ ^[0-9]+$ && $here =~ ^[A-Za-z0-9/._~\ -]+$ ]] && [ $((now - beat)) -le 3 ] && { exec 3<> "/dev/tcp/127.0.0.1/$port"; } 2> /dev/null; then
   changed="$(
     LC_ALL=C # positions are bytes
     printf '%s %s\n%s' "$key" "${#1}" "$1" >&3

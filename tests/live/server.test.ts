@@ -19,7 +19,7 @@ const settings = () => join(project, ".claude/settings.local.json");
 const own = (...path: string[]) => join(home, ".seepipe", ...path);
 
 beforeEach(async () => {
-  home = mkdtempSync(join(tmpdir(), "seepipe-home-"));
+  home = mkdtempSync(join(tmpdir(), "seepipe-home~1-")); // Windows writes long names like this, such as RUNNER~1
   project = mkdtempSync(join(tmpdir(), "seepipe-project-"));
   log = join(folderFor(home, project, {}), "s.jsonl");
   mkdirSync(dirname(log), { recursive: true });
@@ -106,8 +106,9 @@ describe.skipIf(!bash)("saving", { timeout: 30_000 }, () => {
     const { commands } = await watch();
     say("slow", "(echo 1; sleep 2; echo 2) | cat | cat");
     const ran = wrapped("(echo 1; sleep 2; echo 2) | cat | cat");
-    await soon(() => expect(commands.get("slow")!.saved?.[1]).toBe(2));
-    expect(commands.get("slow")!.state).toBe("running");
+    // On macOS the lines are saved when the step ends. docs/live.md says so.
+    if (process.platform !== "darwin") await soon(() => expect(commands.get("slow")!.saved?.[1]).toBe(2));
+    await soon(() => expect(commands.get("slow")!.state).toBe("running"));
     await ran;
     await soon(() => expect(commands.get("slow")!.saved?.[1]).toBe(4));
   });

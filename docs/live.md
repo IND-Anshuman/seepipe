@@ -96,7 +96,8 @@ The fixed text saves at most 1 MB of each step and lets everything through:
 command tee >({ [ -e "…/1.full" ] || command head -c 1000000 >> "…/1"; command cat; } > /dev/null 2>&1) |
 ```
 
-`stdbuf -o0` goes before `head` where it exists, so that lines are saved at once and not at the end. In a loop, every
+`stdbuf -o0` goes before `head` where it exists, so that lines are saved at once and not at the end. On
+macOS that does not help, and lines are saved when the step ends. In a loop, every
 round adds its lines, until seepipe makes the file `1.full` because 1 MB is reached.
 
 **The command runs exactly as it came when** seepipe is closed or does not answer within 0.3 seconds, the text

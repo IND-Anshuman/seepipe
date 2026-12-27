@@ -122,7 +122,7 @@ export class Live {
       return;
     }
     if (busy(this.#options.home)) return this.#setSaving({ state: "off", problem: "Another seepipe is already saving. Only one can do that at a time." });
-    if (!/^[A-Za-z0-9/._ -]+$/.test(wrapperFor(this.#options.home))) return this.#setSaving({ state: "off", problem: "The path of your home folder has a character that seepipe does not handle safely, so it does not save here." });
+    if (!/^[A-Za-z0-9/._~ -]+$/.test(wrapperFor(this.#options.home))) return this.#setSaving({ state: "off", problem: "The path of your home folder has a character that seepipe does not handle safely, so it does not save here." });
     mkdirSync(join(this.#own, "data"), { recursive: true, mode: 0o700 });
     chmodSync(this.#own, 0o700);
     writeFileSync(join(this.#own, "wrapper.sh"), this.#options.wrapper);
