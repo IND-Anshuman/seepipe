@@ -12,6 +12,10 @@ here="${BASH_SOURCE[0]%/*}" shell="$BASH" changed="" beat=0 port="" key="" wait=
 # with stdbuf. In a loop, each round adds its lines, until seepipe says that the copy is full.
 limit='head -c 1000000'
 command -v stdbuf > /dev/null && limit='stdbuf -o0 head -c 1000000'
+# Ubuntu 26.04 has a tee in Rust that makes the next pipe 16 times larger. A step could then finish that is normally
+# stopped by `head`, with another exit code. GNU's tee is there too, under this name.
+tee=tee
+command -v gnutee > /dev/null && tee=gnutee
 printf -v now '%(%s)T' -1 2> /dev/null || now="$(date +%s)"
 
 # A running seepipe writes the time here every second. Asking a closed one would take 2 seconds on Windows.
@@ -27,7 +31,7 @@ if [[ $beat =~ ^[0-9]+$ && $port =~ ^[0-9]+$ && $here =~ ^[A-Za-z0-9/._~\ -]+$ ]
     folder="$here/data/${BASH_REMATCH[1]}" out="" from=0 copy=0
     for at in ${BASH_REMATCH[2]}; do
       copy=$((copy + 1))
-      out+="${1:from:at-from}command tee >({ [ -e \"$folder/$copy.full\" ] || command $limit >> \"$folder/$copy\"; command cat; } > /dev/null 2>&1) | "
+      out+="${1:from:at-from}command $tee >({ [ -e \"$folder/$copy.full\" ] || command $limit >> \"$folder/$copy\"; command cat; } > /dev/null 2>&1) | "
       from=$at
     done
     printf '%s' "$out${1:from}x" # the x keeps line breaks at the end

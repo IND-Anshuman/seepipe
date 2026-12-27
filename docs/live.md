@@ -96,6 +96,9 @@ The fixed text saves at most 1 MB of each step and lets everything through:
 command tee >({ [ -e "…/1.full" ] || command head -c 1000000 >> "…/1"; command cat; } > /dev/null 2>&1) |
 ```
 
+On Ubuntu 26.04 it is `gnutee`. The `tee` there is written in Rust and makes the next pipe 1 MB large, so a command such as
+`seq 100000 | head -1` could end with another exit code. Where that `tee` is the only one, this can still happen.
+
 `stdbuf -o0` goes before `head` where it exists, so that lines are saved at once and not at the end. On
 macOS that does not help, and lines are saved when the step ends. In a loop, every
 round adds its lines, until seepipe makes the file `1.full` because 1 MB is reached.
@@ -215,7 +218,7 @@ Still open:
 **L2. Save the data. Built.**
 
 - [x] The real lines after each step of a command that an agent ran in this project's own session.
-- [x] A test compares output, errors and exit code, with and without saving, for 25 examples and 58 difficult
+- [x] A test compares output, errors and exit code, with and without saving, for 25 examples and 59 difficult
       commands. All are the same.
 - [x] After closing, after a crash with `--off`, and after a crash with a new start, no setting and no data are left.
 - [ ] The extra time is under 0.3 seconds for each command. Measured with the throwaway code: 0.34 seconds on a busy
