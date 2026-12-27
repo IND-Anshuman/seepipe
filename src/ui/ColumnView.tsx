@@ -6,10 +6,10 @@ import { checkStep, type CheckState, type Difference } from "../parser/check.ts"
 import { optionsOf } from "../parser/options.ts";
 import type { Safety } from "../parser/types.ts";
 import { changedPart, summary, whyNoLinks } from "../view/changes.ts";
-import { describeStep } from "../view/describe.ts";
 import { contains } from "../view/search.ts";
 import { visible } from "../view/visible.ts";
 import type { Selection } from "./FollowedPath.tsx";
+import { Explanation } from "./Explanation.tsx";
 import { Sentence } from "./Sentence.tsx";
 import type { Column } from "./session.ts";
 
@@ -31,7 +31,8 @@ interface Props {
   lost: boolean;
   wanted: string;
   onSelect(selection: Selection): void;
-  onSkip(index: number): void;
+  /** Without it, steps cannot be left out. */
+  onSkip: ((index: number) => void) | undefined;
 }
 
 export const ColumnView = memo(function ColumnView({ column, index, linesIn, before, dropped, marked, followed, found, lost, wanted, onSelect, onSkip }: Props) {
@@ -50,19 +51,19 @@ export const ColumnView = memo(function ColumnView({ column, index, linesIn, bef
       <header>
         <div class="title">
           <h2>{step && <span>{step.index + 1}</span>} {column.title}</h2>
-          {step && <button type="button" data-skip={step.index} onClick={() => onSkip(step.index)} aria-label={`Skip step ${step.index + 1}`}>Skip</button>}
+          {step && onSkip && <button type="button" data-skip={step.index} onClick={() => onSkip(step.index)} aria-label={`Skip step ${step.index + 1}`}>Skip</button>}
         </div>
-        {step ? <About column={column} /> : <p>The text that goes in.</p>}
-        <p class="count">
+        {column.origin ? <LiveAbout column={column} /> : step ? <About column={column} /> : <p>The text that goes in.</p>}
+        {column.origin?.mark !== "none" && <p class="count">
           {linesIn === undefined ? counted(lines.length) : `${count(linesIn)} → ${counted(lines.length)}`}
           {(lost || !!found) && <span class="found">{lost ? "gone here" : `found in ${count(found!)}`}</span>}
-        </p>
+        </p>}
         <p class="summary">
           {summary(states, links?.dropped.length ?? 0).map(([what, n]) => <span key={what}><i aria-hidden="true">{SIGNS[what]}</i> {count(n)} {what} </span>)}
           {index > 0 && whyNoLinks(links?.reason)}
         </p>
       </header>
-      <ol class="lines" data-column={index} data-followed={followed || undefined}>
+      {column.origin?.mark === "none" ? <p class="nothing">{column.origin.note && <Sentence text={column.origin.note} />}</p> : <ol class="lines" data-column={index} data-followed={followed || undefined}>
         {lines.slice(0, limit).map((line, i) => {
           const state = states[i], from = links?.from[i], isDropped = drops.has(i), isMarked = marks.has(i);
           const change = state === "changed" && before && from ? changedPart(before[from[0]!]!, line) : null;
@@ -81,14 +82,27 @@ export const ColumnView = memo(function ColumnView({ column, index, linesIn, bef
         {lines.length > limit && (
           <li class="more"><button type="button" onClick={() => setPages(limit / PAGE + 1)}>Show {count(Math.min(PAGE, lines.length - limit))} more of {counted(lines.length)}</button></li>
         )}
-      </ol>
+      </ol>}
     </section>
   );
 });
 
+/** In the live view, the lines are the real ones, so it does not matter how well seepipe copies the program. */
+function LiveAbout({ column }: { column: Column }) {
+  const { step, origin } = column, { mark, note } = origin!;
+  if (mark === "calculated") return <><About column={column} /><p class="marks calculated">Calculated by seepipe from the real lines before it</p></>;
+  return (
+    <>
+      {step!.command ? <Explanation step={step!} /> : <p>This step is a loop, a group, or a name that is only known when it runs.</p>}
+      {mark === "real" && <p class="marks real">Real lines, saved while it ran</p>}
+      {mark === "real" && note && <p class="note"><Sentence text={note} /></p>}
+    </>
+  );
+}
+
 /** What the step does, how far it can be trusted, and what went wrong. */
 function About({ column: { step, result, stoppedByNext } }: { column: Column }) {
-  const sentence = describeStep(step!), check = checkStep(step!, coverageData, differences), notes: string[] = [];
+  const check = checkStep(step!, coverageData, differences), notes: string[] = [];
   const stopped = result?.status === "timeout" || result?.status === "truncated";
   if (result?.status === "unsupported") notes.push(check.explanation ?? `seepipe does not have ${step!.command || "this command"}, or not with these options.`);
   else if (check.explanation) notes.push(check.explanation);
@@ -100,7 +114,7 @@ function About({ column: { step, result, stoppedByNext } }: { column: Column }) 
   const error = result && result.status !== "unsupported" && result.stderr.trim().replace(/^psh: line \d+: /, "");
   return (
     <>
-      <p><Sentence text={sentence ?? "seepipe has no description of this command yet."} /></p>
+      <Explanation step={step!} />
       <p class="marks"><span>{CHECKS[check.state]}</span> <span class={step!.safety === "reads" ? undefined : "careful"}>{SAFETY[step!.safety]}</span></p>
       {error && <p class="error"><strong>{result.exitCode ? "Error" : "Message"}:</strong> {error}</p>}
       {notes.map((n) => <p key={n} class="note">{n.replaceAll("`", "")}</p>)}

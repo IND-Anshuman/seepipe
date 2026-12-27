@@ -1,0 +1,91 @@
+{
+  "does": "Runs npm, which manages JavaScript packages.",
+  "options": {
+    "--silent": "hides messages from npm itself",
+    "-s": "hides messages from npm itself",
+    "--json": "prints JSON",
+    "-w <workspace>": "works in this part of the project"
+  },
+  "commands": {
+    "run": {
+      "does": "Lists the scripts in package.json.",
+      "with": "Runs the script `{1}` from package.json.",
+      "wraps": true,
+      "options": {
+        "--if-present": "does nothing when there is no such script"
+      }
+    },
+    "test": {
+      "does": "Runs the tests of the project."
+    },
+    "install": {
+      "does": "Installs the packages that the project needs.",
+      "with": "Installs the package `{1}`.",
+      "options": {
+        "-g": "installs it for the whole computer",
+        "-D": "adds it for development only",
+        "--save-dev": "adds it for development only",
+        "--no-audit": "skips the security check",
+        "--no-fund": "hides messages about funding",
+        "--ignore-scripts": "does not run the scripts of packages",
+        "--legacy-peer-deps": "ignores conflicts between related packages",
+        "--omit <kind>": "leaves out one kind of package, such as dev",
+        "--prefer-offline": "uses saved downloads when it can"
+      }
+    },
+    "i": {
+      "does": "Installs the packages that the project needs.",
+      "with": "Installs the package `{1}`.",
+      "options": {
+        "-g": "installs it for the whole computer",
+        "-D": "adds it for development only",
+        "--save-dev": "adds it for development only",
+        "--no-audit": "skips the security check",
+        "--no-fund": "hides messages about funding",
+        "--ignore-scripts": "does not run the scripts of packages",
+        "--legacy-peer-deps": "ignores conflicts between related packages",
+        "--omit <kind>": "leaves out one kind of package, such as dev",
+        "--prefer-offline": "uses saved downloads when it can"
+      }
+    },
+    "ci": {
+      "does": "Installs exactly the packages in package-lock.json.",
+      "options": {
+        "-g": "installs it for the whole computer",
+        "-D": "adds it for development only",
+        "--save-dev": "adds it for development only",
+        "--no-audit": "skips the security check",
+        "--no-fund": "hides messages about funding",
+        "--ignore-scripts": "does not run the scripts of packages",
+        "--legacy-peer-deps": "ignores conflicts between related packages",
+        "--omit <kind>": "leaves out one kind of package, such as dev",
+        "--prefer-offline": "uses saved downloads when it can"
+      }
+    },
+    "uninstall": {
+      "does": "Removes a package from the project.",
+      "with": "Removes the package `{1}` from the project."
+    },
+    "ls": {
+      "does": "Lists the installed packages.",
+      "options": {
+        "--depth <number>": "sets how many levels to show",
+        "-g": "lists packages for the whole computer",
+        "--all": "includes packages that other packages need"
+      }
+    },
+    "view": {
+      "does": "Shows facts about a package from the npm website.",
+      "with": "Shows facts about the package `{1}` from the npm website."
+    },
+    "outdated": {
+      "does": "Lists packages that have a newer version."
+    },
+    "audit": {
+      "does": "Lists known security problems in the packages.",
+      "options": {
+        "--omit <kind>": "leaves out one kind of package, such as dev"
+      }
+    }
+  }
+}

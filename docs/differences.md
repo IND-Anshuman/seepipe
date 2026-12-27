@@ -3,7 +3,7 @@
 <!-- Made by `npm run docs` from src/data/differences.json. Do not edit this page by hand. -->
 
 seepipe runs commands in your browser with [psh](https://github.com/earendil-works/psh), not with the GNU tools of a Linux computer.
-Our tests run 298 steps in both and compare every byte. 286 are the same. This page lists all 12 that are not, with the reason.
+Our tests run 320 steps in both and compare every byte. 308 are the same. This page lists all 12 that are not, with the reason.
 The tests fail if a step differs and is not on this page, or if a step on this page no longer differs.
 
 A command or option that the tests do not cover is marked "unchecked" in seepipe. It may still differ.

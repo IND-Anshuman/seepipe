@@ -3,6 +3,9 @@ import { expect, test as base, type Page } from "@playwright/test";
 
 export { expect };
 
+/** Playwright's own code in Firefox (chrome://juggler) reports requests that end because a test leaves the page. */
+const notOurs = (message: string) => message.includes("NS_BINDING_ABORTED") && message.includes("chrome://juggler/");
+
 /** Every test also fails if the page logs an error, such as a blocked script. */
 export const test = base.extend<{ blank: Page; page: Page }>({
   /** A tab that has not opened seepipe yet. */
@@ -11,7 +14,7 @@ export const test = base.extend<{ blank: Page; page: Page }>({
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     page.on("pageerror", (e) => errors.push(String(e)));
     await use(page);
-    expect(errors).toEqual([]);
+    expect(errors.filter((e) => !notOurs(e))).toEqual([]);
   },
   page: async ({ blank }, use) => {
     await blank.goto("/");

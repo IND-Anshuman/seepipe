@@ -1,0 +1,13 @@
+{
+  "does": "Runs a Python program.",
+  "with": "Runs the Python program `{1}`.",
+  "wraps": true,
+  "options": {
+    "-c <code>": "runs the code that follows",
+    "-m <module>": "runs a module that is already installed",
+    "-u": "prints at once, without waiting",
+    "-I": "ignores your own Python settings and folders",
+    "-V": "prints the version",
+    "--version": "prints the version"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "options": {
+    "-n": "adds line numbers",
+    "-b": "adds numbers to lines that are not blank",
+    "-s": "merges repeated blank lines",
+    "-A": "shows hidden characters",
+    "-v": "shows most hidden characters",
+    "-e": "shows hidden characters and line ends",
+    "-t": "shows hidden characters and tabs",
+    "-E": "marks the end of each line",
+    "-T": "shows tabs"
+  }
+}

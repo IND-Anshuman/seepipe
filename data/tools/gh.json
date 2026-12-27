@@ -1,0 +1,124 @@
+{
+  "does": "Runs the GitHub command line tool.",
+  "options": {
+    "-R <project>": "uses this project",
+    "--repo <project>": "uses this project"
+  },
+  "commands": {
+    "api": {
+      "does": "Asks the GitHub API for data.",
+      "with": "Asks the GitHub API for `{1}`.",
+      "options": {
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "--paginate": "fetches all pages of the answer",
+        "-H <header>": "adds a header to the request",
+        "-X <method>": "sets the kind of request, such as POST",
+        "-f <field>": "sends a field with the request",
+        "-F <field>": "sends a field, also numbers or files",
+        "-i": "also prints the status and headers",
+        "--silent": "does not print the answer"
+      }
+    },
+    "pr": {
+      "does": "Works with pull requests on GitHub.",
+      "options": {
+        "--json <fields>": "prints these fields as JSON",
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "-L <number>": "sets how many results to fetch",
+        "--limit <number>": "sets how many results to fetch",
+        "-s <state>": "keeps only this state, such as open",
+        "--state <state>": "keeps only this state, such as open",
+        "-R <project>": "uses this project",
+        "--repo <project>": "uses this project",
+        "-l <label>": "keeps only those with this label",
+        "--label <label>": "keeps only those with this label"
+      }
+    },
+    "issue": {
+      "does": "Works with issues on GitHub.",
+      "options": {
+        "--json <fields>": "prints these fields as JSON",
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "-L <number>": "sets how many results to fetch",
+        "--limit <number>": "sets how many results to fetch",
+        "-s <state>": "keeps only this state, such as open",
+        "--state <state>": "keeps only this state, such as open",
+        "-R <project>": "uses this project",
+        "--repo <project>": "uses this project",
+        "-l <label>": "keeps only those with this label",
+        "--label <label>": "keeps only those with this label"
+      }
+    },
+    "run": {
+      "does": "Works with runs of GitHub Actions.",
+      "options": {
+        "--json <fields>": "prints these fields as JSON",
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "-L <number>": "sets how many results to fetch",
+        "--limit <number>": "sets how many results to fetch",
+        "-s <state>": "keeps only this state, such as open",
+        "--state <state>": "keeps only this state, such as open",
+        "-R <project>": "uses this project",
+        "--repo <project>": "uses this project",
+        "-l <label>": "keeps only those with this label",
+        "--label <label>": "keeps only those with this label"
+      }
+    },
+    "repo": {
+      "does": "Works with a project on GitHub.",
+      "options": {
+        "--json <fields>": "prints these fields as JSON",
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "-L <number>": "sets how many results to fetch",
+        "--limit <number>": "sets how many results to fetch",
+        "-s <state>": "keeps only this state, such as open",
+        "--state <state>": "keeps only this state, such as open",
+        "-R <project>": "uses this project",
+        "--repo <project>": "uses this project",
+        "-l <label>": "keeps only those with this label",
+        "--label <label>": "keeps only those with this label"
+      }
+    },
+    "search": {
+      "does": "Searches GitHub.",
+      "options": {
+        "--json <fields>": "prints these fields as JSON",
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "-L <number>": "sets how many results to fetch",
+        "--limit <number>": "sets how many results to fetch",
+        "-s <state>": "keeps only this state, such as open",
+        "--state <state>": "keeps only this state, such as open",
+        "-R <project>": "uses this project",
+        "--repo <project>": "uses this project",
+        "-l <label>": "keeps only those with this label",
+        "--label <label>": "keeps only those with this label",
+        "--sort <key>": "sets the order"
+      }
+    },
+    "auth": {
+      "does": "Shows or changes how you are signed in to GitHub."
+    },
+    "release": {
+      "does": "Works with releases on GitHub.",
+      "options": {
+        "--json <fields>": "prints these fields as JSON",
+        "-q <filter>": "picks out parts with a jq filter",
+        "--jq <filter>": "picks out parts with a jq filter",
+        "-L <number>": "sets how many results to fetch",
+        "--limit <number>": "sets how many results to fetch",
+        "-s <state>": "keeps only this state, such as open",
+        "--state <state>": "keeps only this state, such as open",
+        "-R <project>": "uses this project",
+        "--repo <project>": "uses this project",
+        "-l <label>": "keeps only those with this label",
+        "--label <label>": "keeps only those with this label"
+      }
+    }
+  }
+}

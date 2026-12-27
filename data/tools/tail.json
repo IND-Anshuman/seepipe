@@ -1,0 +1,8 @@
+{
+  "options": {
+    "-f": "keeps waiting for new lines",
+    "-F": "keeps waiting for new lines, even if the file is replaced",
+    "-q": "leaves out the file names",
+    "-v": "always shows the file name"
+  }
+}

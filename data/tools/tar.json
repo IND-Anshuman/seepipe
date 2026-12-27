@@ -1,0 +1,18 @@
+{
+  "does": "Packs files into one archive, or unpacks one.",
+  "options": {
+    "-c": "makes an archive",
+    "-x": "unpacks an archive",
+    "-t": "lists the content",
+    "-f <file>": "names the archive",
+    "-z": "uses gzip compression",
+    "-j": "uses bzip2 compression",
+    "-J": "uses xz compression",
+    "-v": "prints each file name",
+    "-C <folder>": "works in this folder",
+    "-O": "prints the unpacked files",
+    "-T <file>": "reads the names of the files from here",
+    "--strip-components <number>": "leaves out the first folders of each name",
+    "--exclude <pattern>": "leaves out files that match"
+  }
+}

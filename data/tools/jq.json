@@ -1,0 +1,17 @@
+{
+  "options": {
+    "-r": "prints text without quotes",
+    "--raw-output": "prints text without quotes",
+    "-c": "prints each result on one line",
+    "-s": "reads all input into one list",
+    "-n": "starts without reading the input",
+    "-e": "reports failure when the result is false or null",
+    "-S": "sorts the names",
+    "-R": "reads each line as text, not JSON",
+    "-j": "prints text without quotes or line breaks",
+    "-M": "prints no colours",
+    "--arg <name>": "passes in a value",
+    "--argjson <name>": "passes in a JSON value",
+    "--slurpfile <name>": "passes in the content of a file"
+  }
+}

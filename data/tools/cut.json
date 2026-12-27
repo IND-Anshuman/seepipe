@@ -1,0 +1,6 @@
+{
+  "options": {
+    "-s": "leaves out lines without the separator",
+    "--output-delimiter <text>": "puts this between the parts"
+  }
+}

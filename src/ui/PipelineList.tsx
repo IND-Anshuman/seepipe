@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import type { Psh } from "../../engine/psh/psh.mjs";
 import { readStep } from "../parser/parse.ts";
 import type { Label, Pipeline } from "../script/find.ts";
-import { describeStep } from "../view/describe.ts";
+import { Explanation } from "./Explanation.tsx";
 import { Sentence } from "./Sentence.tsx";
 
 const PAGE = 50;
@@ -52,12 +52,13 @@ function need({ label, paste, reason }: Pipeline): string {
   return paste === undefined ? "Paste the text that it reads, then run it." : "Paste the output of the first step, then run the rest.";
 }
 
-function Steps({ parser, steps }: { parser: Psh; steps: string[] }) {
+export function Steps({ parser, steps }: { parser: Psh; steps: string[] }) {
   return (
     <ol>
       {steps.map((source, i) => {
         const step = readStep(parser, source);
-        return <li key={i}><code>{source}</code> <span><Sentence text={(step && describeStep(step)) ?? "There is no description yet."} /></span></li>;
+        // Only a single command can be looked up.
+        return <li key={i}><code>{source}</code> {step ? <Explanation step={step} /> : <p>This step is a loop, a group, or text from the script itself.</p>}</li>;
       })}
     </ol>
   );

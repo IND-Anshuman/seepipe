@@ -1,0 +1,12 @@
+{
+  "does": "Runs a program from a JavaScript package.",
+  "with": "Runs `{1}`, a program from a JavaScript package.",
+  "wraps": true,
+  "options": {
+    "-y": "downloads the package without asking",
+    "--yes": "downloads the package without asking",
+    "--no": "does not download anything",
+    "-p <package>": "names the package that has the program",
+    "--package <package>": "names the package that has the program"
+  }
+}

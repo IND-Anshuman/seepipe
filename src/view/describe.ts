@@ -15,16 +15,25 @@ export interface Words {
 export type Describe = (words: Words) => string;
 
 const files = import.meta.glob<Describe>("../../descriptions/*.ts", { eager: true, import: "default" });
-const ALIASES: Record<string, string> = { egrep: "grep", fgrep: "grep", gawk: "awk" };
+export const ALIASES: Record<string, string> = { egrep: "grep", fgrep: "grep", gawk: "awk" };
 
-/** One plain sentence about a step, or undefined when nobody has written one for its command. */
-export function describeStep(step: Step): string | undefined {
+/**
+ * One plain sentence about a step, or undefined when nobody has written one for its command.
+ * `told` collects the options that the sentence looked at, so that they are not explained twice.
+ */
+export function describeStep(step: Step, told = new Set<string>()): string | undefined {
   const { options, operands } = parseOptions(step) ?? { options: [], operands: [] };
-  const find = (names: string[]) => options.findLast(([name]) => names.includes(name));
+  const find = (names: string[]) => {
+    for (const name of names) told.add(name);
+    return options.findLast(([name]) => names.includes(name));
+  };
   return files[`../../descriptions/${ALIASES[step.command] ?? step.command}.ts`]?.({
     has: (...names) => find(names) !== undefined,
     value: (...names) => find(names)?.[1],
-    values: (name) => options.flatMap(([n, v]) => (n === name && v !== undefined ? [v] : [])),
+    values: (name) => {
+      told.add(name);
+      return options.flatMap(([n, v]) => (n === name && v !== undefined ? [v] : []));
+    },
     operands: operands.filter((o) => o !== null),
   });
 }

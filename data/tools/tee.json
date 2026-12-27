@@ -1,0 +1,5 @@
+{
+  "options": {
+    "-a": "adds to the file and keeps its old content"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "does": "Runs Docker, which runs programs in closed boxes called containers.",
+  "commands": {
+    "ps": {
+      "does": "Lists the running containers.",
+      "options": {
+        "--format <format>": "prints the parts you choose",
+        "-q": "prints only the identifiers",
+        "--no-trunc": "does not shorten long values",
+        "-f <filter>": "keeps only those that match",
+        "--filter <filter>": "keeps only those that match",
+        "-a": "also shows stopped containers",
+        "--all": "also shows stopped containers"
+      }
+    },
+    "images": {
+      "does": "Lists the images, from which containers are made.",
+      "options": {
+        "--format <format>": "prints the parts you choose",
+        "-q": "prints only the identifiers",
+        "--no-trunc": "does not shorten long values",
+        "-f <filter>": "keeps only those that match",
+        "--filter <filter>": "keeps only those that match",
+        "-a": "also shows images in between"
+      }
+    },
+    "exec": {
+      "does": "Runs a command in a running container.",
+      "with": "Runs a command in the container `{1}`.",
+      "wraps": true,
+      "options": {
+        "-i": "keeps the input open, so that text can be sent in",
+        "-t": "behaves like a real terminal",
+        "-e <variable>": "sets a variable",
+        "-u <user>": "runs as this user",
+        "-w <folder>": "starts in this folder",
+        "-d": "runs in the background"
+      }
+    },
+    "run": {
+      "does": "Starts a new container.",
+      "with": "Starts a new container from the image `{1}`.",
+      "wraps": true,
+      "options": {
+        "-i": "keeps the input open, so that text can be sent in",
+        "-t": "behaves like a real terminal",
+        "-e <variable>": "sets a variable",
+        "-u <user>": "runs as this user",
+        "-w <folder>": "starts in this folder",
+        "-d": "runs in the background",
+        "--rm": "removes the container afterwards",
+        "--name <name>": "gives the container a name",
+        "-v <folders>": "shares a folder with the container",
+        "-p <ports>": "opens a port to the container",
+        "--init": "cleans up finished programs in the container",
+        "--ipc <mode>": "sets which shared memory it uses",
+        "--network <name>": "connects it to this network",
+        "--entrypoint <command>": "starts another program than usual"
+      }
+    },
+    "build": {
+      "does": "Builds an image from a Dockerfile.",
+      "options": {
+        "-t <name>": "names the image",
+        "-f <file>": "uses this Dockerfile",
+        "-q": "prints only the identifier",
+        "--no-cache": "builds every step again",
+        "-o <folder>": "saves the result in a folder",
+        "--output <folder>": "saves the result in a folder",
+        "--progress <style>": "sets how progress is shown",
+        "--build-arg <value>": "passes a value to the build",
+        "--target <stage>": "stops at this part of the Dockerfile"
+      }
+    },
+    "logs": {
+      "does": "Prints what a container has printed.",
+      "with": "Prints what the container `{1}` has printed.",
+      "options": {
+        "-f": "keeps waiting for new lines",
+        "-n <number>": "prints only the last lines",
+        "--tail <number>": "prints only the last lines",
+        "-t": "adds the time to each line",
+        "--since <time>": "prints only lines after this time"
+      }
+    },
+    "inspect": {
+      "does": "Prints all details as JSON.",
+      "with": "Prints all details of `{1}` as JSON.",
+      "options": {
+        "-f <format>": "prints the parts you choose",
+        "--format <format>": "prints the parts you choose"
+      }
+    },
+    "info": {
+      "does": "Prints facts about this Docker installation.",
+      "options": {
+        "-f <format>": "prints the parts you choose",
+        "--format <format>": "prints the parts you choose"
+      }
+    },
+    "compose": {
+      "does": "Runs Docker Compose, which starts several containers together.",
+      "wraps": true
+    }
+  }
+}

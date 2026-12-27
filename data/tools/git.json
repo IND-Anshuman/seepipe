@@ -1,0 +1,207 @@
+{
+  "does": "Runs Git, which keeps the history of a project.",
+  "options": {
+    "-C <folder>": "works in this folder",
+    "-c <setting>": "changes a setting for this one command",
+    "--no-pager": "prints everything at once, without a viewer"
+  },
+  "commands": {
+    "log": {
+      "does": "Lists the commits, newest first.",
+      "options": {
+        "--oneline": "shows each commit on one line",
+        "-<number>": "shows only this many commits",
+        "-n <number>": "shows only this many commits",
+        "--format <format>": "prints the parts of a commit you choose",
+        "--pretty <format>": "prints the parts of a commit you choose",
+        "--author <name>": "keeps only commits by this person",
+        "--since <date>": "keeps only commits after this date",
+        "--until <date>": "keeps only commits before this date",
+        "--grep <pattern>": "keeps only commits whose message matches",
+        "--all": "includes every branch",
+        "--graph": "draws the branches with lines",
+        "--reverse": "shows the oldest commit first",
+        "--no-merges": "leaves out commits that only join branches",
+        "--follow": "follows a file through its old names",
+        "-S <text>": "keeps commits that add or remove this text",
+        "--decorate": "shows the names of branches and tags",
+        "-s": "hides the changes",
+        "--stat": "shows how many lines changed in each file",
+        "--name-only": "shows only the names of changed files",
+        "--name-status": "shows each changed file and what happened to it",
+        "--numstat": "shows added and removed lines as numbers",
+        "--no-color": "prints no colours",
+        "-p": "shows the changes themselves"
+      }
+    },
+    "show": {
+      "does": "Shows a commit with its changes, or a file as it was then.",
+      "options": {
+        "--oneline": "shows each commit on one line",
+        "-<number>": "shows only this many commits",
+        "-n <number>": "shows only this many commits",
+        "--format <format>": "prints the parts of a commit you choose",
+        "--pretty <format>": "prints the parts of a commit you choose",
+        "--author <name>": "keeps only commits by this person",
+        "--since <date>": "keeps only commits after this date",
+        "--until <date>": "keeps only commits before this date",
+        "--grep <pattern>": "keeps only commits whose message matches",
+        "--all": "includes every branch",
+        "--graph": "draws the branches with lines",
+        "--reverse": "shows the oldest commit first",
+        "--no-merges": "leaves out commits that only join branches",
+        "--follow": "follows a file through its old names",
+        "-S <text>": "keeps commits that add or remove this text",
+        "--decorate": "shows the names of branches and tags",
+        "-s": "hides the changes",
+        "--stat": "shows how many lines changed in each file",
+        "--name-only": "shows only the names of changed files",
+        "--name-status": "shows each changed file and what happened to it",
+        "--numstat": "shows added and removed lines as numbers",
+        "--no-color": "prints no colours",
+        "-p": "shows the changes themselves"
+      }
+    },
+    "diff": {
+      "does": "Shows what changed in the files.",
+      "options": {
+        "--stat": "shows how many lines changed in each file",
+        "--name-only": "shows only the names of changed files",
+        "--name-status": "shows each changed file and what happened to it",
+        "--cached": "compares what is ready to be committed",
+        "--staged": "compares what is ready to be committed",
+        "-w": "ignores changes in spaces",
+        "-U <lines>": "sets how many lines to show around each change",
+        "--numstat": "shows added and removed lines as numbers",
+        "--no-color": "prints no colours",
+        "-p": "shows the changes themselves",
+        "--quiet": "prints nothing and only reports if there are changes",
+        "--exit-code": "reports failure when there are changes",
+        "--diff-filter <kinds>": "keeps only some kinds of change, such as A for added"
+      }
+    },
+    "status": {
+      "does": "Shows which files are new or changed.",
+      "options": {
+        "-s": "uses one short line for each file",
+        "--short": "uses one short line for each file",
+        "-b": "also shows the branch",
+        "--branch": "also shows the branch",
+        "--porcelain": "uses a fixed format, made for programs",
+        "-u": "also shows each new file inside new folders",
+        "--ignored": "also shows ignored files"
+      }
+    },
+    "ls-files": {
+      "does": "Lists the files that Git knows.",
+      "options": {
+        "-c": "lists files that Git already tracks",
+        "--cached": "lists files that Git already tracks",
+        "-o": "lists files that Git does not track yet",
+        "--others": "lists files that Git does not track yet",
+        "-m": "lists changed files",
+        "-d": "lists deleted files",
+        "-i": "lists ignored files",
+        "--exclude-standard": "leaves out ignored files",
+        "-z": "ends each name with an invisible NUL character",
+        "-s": "also shows the stored version of each file",
+        "--stage": "also shows the stored version of each file",
+        "--eol": "shows which line breaks each file has"
+      }
+    },
+    "branch": {
+      "does": "Lists or changes the branches.",
+      "options": {
+        "-a": "includes branches on the server",
+        "-r": "lists only branches on the server",
+        "-v": "also shows the last commit of each branch",
+        "--show-current": "prints only the current branch",
+        "--merged": "keeps only branches that are already joined",
+        "--format <format>": "prints the parts of a branch you choose",
+        "-d": "deletes a branch that is already joined",
+        "-D": "deletes a branch, even if it is not joined yet"
+      }
+    },
+    "grep": {
+      "does": "Searches the files that Git knows.",
+      "options": {
+        "-n": "shows line numbers",
+        "-l": "prints only the names of files",
+        "-i": "ignores capital or small letters",
+        "-c": "counts the matches in each file",
+        "-E": "uses extended patterns, where | and + need no \\"
+      }
+    },
+    "commit": {
+      "does": "Saves the prepared changes as a new commit.",
+      "options": {
+        "-m <message>": "sets the message",
+        "-a": "includes every changed file that Git knows",
+        "-q": "prints less",
+        "--amend": "replaces the last commit"
+      }
+    },
+    "add": {
+      "does": "Prepares files for the next commit.",
+      "options": {
+        "-A": "includes all new, changed and deleted files",
+        "-u": "includes only files that Git already knows"
+      }
+    },
+    "remote": {
+      "does": "Lists or changes the servers that this project uses.",
+      "options": {
+        "-v": "also shows their addresses"
+      }
+    },
+    "config": {
+      "does": "Reads or changes the settings of Git.",
+      "options": {
+        "--global": "uses the settings for all your projects",
+        "--get": "prints one setting",
+        "--list": "prints all settings",
+        "-l": "prints all settings"
+      }
+    },
+    "blame": {
+      "does": "Shows who last changed each line of a file.",
+      "options": {
+        "-L <lines>": "shows only these lines"
+      }
+    },
+    "tag": {
+      "does": "Lists or sets tags, which are names for commits.",
+      "options": {
+        "-l": "keeps only names that match",
+        "--sort <key>": "sets the order"
+      }
+    },
+    "rev-parse": {
+      "does": "Prints the full identifier of a commit, or facts about the project.",
+      "options": {
+        "--short": "prints a short identifier",
+        "--show-toplevel": "prints the main folder of the project",
+        "--abbrev-ref": "prints the name of the branch"
+      }
+    },
+    "fetch": {
+      "does": "Downloads new commits, without changing your files.",
+      "options": {
+        "--all": "asks every server",
+        "-p": "forgets branches that are gone on the server"
+      }
+    },
+    "push": {
+      "does": "Uploads your commits to a server.",
+      "options": {
+        "-u": "remembers this server for next time"
+      }
+    },
+    "pull": {
+      "does": "Downloads new commits and joins them with your files.",
+      "options": {
+        "--rebase": "puts your own commits after the new ones"
+      }
+    }
+  }
+}

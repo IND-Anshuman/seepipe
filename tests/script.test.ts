@@ -88,7 +88,8 @@ describe("labels", () => {
   test.each([
     ["cat f | python3 x.py | head", /`python3`/],
     ["cat f | tac", /`tac`/],
-    ["git ls-files | xargs wc -l", /`xargs wc`/],
+    ["git ls-files | xargs wc -l", /`xargs wc` needs files/],
+    ["git log | xargs -n1 git show", /cannot run `git`/],
     ["cat f | head -$N", /`\$N`/],
     ['cat f | grep "${word}s"', /`\$word`/],
     ["cat f | $PAGER", /`\$PAGER`/],

@@ -1,0 +1,17 @@
+{
+  "does": "Runs a JavaScript program.",
+  "with": "Runs the JavaScript program `{1}`.",
+  "wraps": true,
+  "options": {
+    "-e <code>": "runs the code that follows",
+    "--eval <code>": "runs the code that follows",
+    "-p <code>": "runs the code that follows and prints its result",
+    "--print <code>": "runs the code that follows and prints its result",
+    "-c": "only checks the program for mistakes",
+    "--check": "only checks the program for mistakes",
+    "-r <module>": "loads this module first",
+    "--test": "runs the tests",
+    "--input-type <type>": "says which kind of JavaScript follows",
+    "-v": "prints the version"
+  }
+}

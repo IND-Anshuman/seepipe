@@ -81,7 +81,20 @@ test("a pipeline that cannot run says why and explains its steps, without any ou
   await expect(item(page, 4)).toContainText("seepipe cannot run python3.");
   await expect(item(page, 4).getByRole("button")).toHaveCount(0);
   await item(page, 4).getByText("Read the steps").click();
-  await expect(item(page, 4).locator("ol > li")).toHaveText([/^cat results\.json.*Reads results\.json\./, /^python3 report\.py.*no description/i, /^head -5.*first 5 lines/]);
+  await expect(item(page, 4).locator("ol > li")).toHaveText([/^cat results\.json.*Reads results\.json\./, /^python3 report\.py.*Runs the Python program report\.py\.$/, /^head -5.*first 5 lines/]);
+  await accessible(page);
+});
+
+test("options are explained, and a missing description has a link to add one", async ({ page }) => {
+  await command(page).fill("git log --oneline --made-up | frobnicate -x\nls | rev");
+  await item(page, 1).getByText("Read the steps").click();
+  const steps = item(page, 1).locator("ol > li");
+  await expect(steps.nth(0)).toContainText("Lists the commits, newest first.");
+  await expect(steps.nth(0)).toContainText("--oneline shows each commit on one line");
+  await expect(steps.nth(0)).toContainText("No description yet: --made-up");
+  await expect(steps.nth(1)).toContainText("seepipe has no description of this command yet.");
+  // The link says nothing about what the person pasted.
+  await expect(steps.nth(1).getByRole("link", { name: "Add one" })).toHaveAttribute("href", "https://github.com/IND-Anshuman/seepipe/blob/main/docs/describing-a-command.md");
   await accessible(page);
 });
 

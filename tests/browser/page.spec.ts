@@ -167,6 +167,13 @@ test("the focus also waits for a step that comes after a slow one", async ({ pag
   await expect(page.getByRole("button", { name: "Skip step 2" })).toBeFocused({ timeout: 10_000 });
 });
 
+test("explains options that the sentence leaves out", async ({ page }) => {
+  await run(page, "grep -nE '1|2' access.log | sort -t: -k1,1n");
+  await expect(step(page, 1)).toContainText("-n shows line numbers");
+  await expect(step(page, 2).locator(".options")).toHaveText(["-t splits each line at this character"]); // the sentence covers -k
+  await accessible(page);
+});
+
 test("points at the part that cannot be shown", async ({ page }) => {
   await command(page).fill("sort '🙂.txt' | uniq > out.txt");
   await expect(page.locator(".copy mark")).toHaveText("> out.txt");

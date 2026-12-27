@@ -1,0 +1,14 @@
+{
+  "options": {
+    "-l": "shows size, owner and date",
+    "-a": "includes hidden files",
+    "-A": "includes hidden files, but leaves out . and .. themselves",
+    "-h": "shows sizes such as 4K or 2M",
+    "-t": "puts the newest first",
+    "-r": "turns the order around",
+    "-S": "puts the largest first",
+    "-1": "prints one name per line",
+    "-R": "includes all folders inside",
+    "-d": "shows folders themselves, not their content"
+  }
+}
