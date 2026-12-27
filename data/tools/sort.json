@@ -1,0 +1,13 @@
+{
+  "options": {
+    "-t <character>": "splits each line at this character",
+    "-u": "removes repeated lines",
+    "-f": "ignores capital or small letters",
+    "-b": "ignores spaces at the start",
+    "-s": "keeps equal lines in their old order",
+    "-c": "only checks if the lines are in order",
+    "-o <file>": "saves the result in a file",
+    "-z": "uses NUL characters as line ends",
+    "-r": "turns the order around"
+  }
+}

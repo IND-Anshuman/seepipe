@@ -10,5 +10,6 @@ COPY third-party.sh /
 RUN sh /third-party.sh > /THIRD-PARTY
 
 FROM scratch
-COPY --from=build /out/shell/wasm32-unknown-unknown/wasm/psh_wasm.wasm /psh.wasm
-COPY --from=build /psh/js/psh.mjs /psh/NOTICE /psh/LICENSE-MIT /psh/LICENSE-APACHE /THIRD-PARTY /
+# Without --chmod, the engine is marked as a program on Linux, and Git sees that as a change.
+COPY --chmod=644 --from=build /out/shell/wasm32-unknown-unknown/wasm/psh_wasm.wasm /psh.wasm
+COPY --chmod=644 --from=build /psh/js/psh.mjs /psh/NOTICE /psh/LICENSE-MIT /psh/LICENSE-APACHE /THIRD-PARTY /

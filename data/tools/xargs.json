@@ -1,0 +1,13 @@
+{
+  "wraps": true,
+  "options": {
+    "-n <number>": "uses at most this many words each time",
+    "-I <mark>": "puts each line where this mark is",
+    "-0": "expects NUL characters between the names",
+    "-P <number>": "runs this many at the same time",
+    "-L <number>": "uses at most this many lines each time",
+    "-r": "does nothing when there is no input",
+    "-d <character>": "splits the input at this character",
+    "-t": "prints each command first"
+  }
+}

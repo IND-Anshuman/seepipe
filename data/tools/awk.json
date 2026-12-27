@@ -1,0 +1,7 @@
+{
+  "options": {
+    "-F <separator>": "splits each line at this separator",
+    "-v <variable>": "sets a variable",
+    "-f <file>": "reads the program from a file"
+  }
+}

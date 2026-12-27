@@ -1,0 +1,11 @@
+{
+  "does": "Lists running programs.",
+  "options": {
+    "-e": "shows all programs",
+    "-A": "shows all programs",
+    "-f": "shows more details",
+    "-o <columns>": "chooses the columns",
+    "-u <user>": "shows only programs of this user",
+    "-p <number>": "shows only the program with this number"
+  }
+}

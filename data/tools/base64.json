@@ -1,0 +1,8 @@
+{
+  "options": {
+    "-d": "turns the code back into the original",
+    "--decode": "turns the code back into the original",
+    "-w <number>": "sets the length of each line, 0 for no breaks",
+    "-i": "ignores characters that do not belong"
+  }
+}

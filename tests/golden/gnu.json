@@ -24,6 +24,31 @@
    ]
   },
   {
+   "pipeline": "sed 's/.*\\.//' changed-files.txt | sort | uniq -c | sort -rn",
+   "steps": [
+    {
+     "source": "sed 's/.*\\.//' changed-files.txt",
+     "exitCode": 0,
+     "text": "md\nmd\njson\nts\nts\nts\nts\ncss\nDockerfile\nts\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "Dockerfile\ncss\njson\nmd\nmd\nts\nts\nts\nts\nts\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      1 Dockerfile\n      1 css\n      1 json\n      2 md\n      5 ts\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      5 ts\n      2 md\n      1 json\n      1 css\n      1 Dockerfile\n"
+    }
+   ]
+  },
+  {
    "pipeline": "awk -F, 'NR > 1 && $2 != $3 { print $1 \": \" $3 - $2 }' stock.csv | sort",
    "steps": [
     {
@@ -130,6 +155,26 @@
      "source": "cut -d' ' -f2-",
      "exitCode": 0,
      "text": "09:15:58 upload started: photo.png\n09:16:03 memory almost full\n09:16:04 CRASH out of memory\n09:16:10 server started\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "jq -r '.dependencies + .devDependencies | to_entries[] | \"\\(.key) \\(.value)\"' package.json | grep -v \"^@types/\" | sort",
+   "steps": [
+    {
+     "source": "jq -r '.dependencies + .devDependencies | to_entries[] | \"\\(.key) \\(.value)\"' package.json",
+     "exitCode": 0,
+     "text": "preact ^11.3.0\nzod ^4.1.0\nvite ^8.4.5\n@types/node ^24.19.5\ntypescript ^7.1.2\nprettier ^3.6.0\n"
+    },
+    {
+     "source": "grep -v \"^@types/\"",
+     "exitCode": 0,
+     "text": "preact ^11.3.0\nzod ^4.1.0\nvite ^8.4.5\ntypescript ^7.1.2\nprettier ^3.6.0\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "preact ^11.3.0\nprettier ^3.6.0\ntypescript ^7.1.2\nvite ^8.4.5\nzod ^4.1.0\n"
     }
    ]
   },
@@ -264,6 +309,31 @@
    ]
   },
   {
+   "pipeline": "grep -A2 \"FAIL\" test-output.txt | grep -vE \"^--$|^$\" | cut -c1-60 | head -20",
+   "steps": [
+    {
+     "source": "grep -A2 \"FAIL\" test-output.txt",
+     "exitCode": 0,
+     "text": "FAIL  tests/cart.test.ts > adds up the prices\nError: expected 30 but received 29.999999999999996, see the difference below\n  at tests/cart.test.ts:14:22\n--\nFAIL  tests/date.test.ts > shows the date in the time zone of the reader\nError: expected '22 December' but received '21 December'\n  at tests/date.test.ts:31:9\n"
+    },
+    {
+     "source": "grep -vE \"^--$|^$\"",
+     "exitCode": 0,
+     "text": "FAIL  tests/cart.test.ts > adds up the prices\nError: expected 30 but received 29.999999999999996, see the difference below\n  at tests/cart.test.ts:14:22\nFAIL  tests/date.test.ts > shows the date in the time zone of the reader\nError: expected '22 December' but received '21 December'\n  at tests/date.test.ts:31:9\n"
+    },
+    {
+     "source": "cut -c1-60",
+     "exitCode": 0,
+     "text": "FAIL  tests/cart.test.ts > adds up the prices\nError: expected 30 but received 29.999999999999996, see the \n  at tests/cart.test.ts:14:22\nFAIL  tests/date.test.ts > shows the date in the time zone o\nError: expected '22 December' but received '21 December'\n  at tests/date.test.ts:31:9\n"
+    },
+    {
+     "source": "head -20",
+     "exitCode": 0,
+     "text": "FAIL  tests/cart.test.ts > adds up the prices\nError: expected 30 but received 29.999999999999996, see the \n  at tests/cart.test.ts:14:22\nFAIL  tests/date.test.ts > shows the date in the time zone o\nError: expected '22 December' but received '21 December'\n  at tests/date.test.ts:31:9\n"
+    }
+   ]
+  },
+  {
    "pipeline": "awk '{print $3, $2}' requests.log | sort -rn | head -3",
    "steps": [
     {
@@ -344,6 +414,41 @@
    ]
   },
   {
+   "pipeline": "grep -v \"node_modules\" todo-lines.txt | cut -d: -f1 | sort | uniq -c | sort -rn | head -10",
+   "steps": [
+    {
+     "source": "grep -v \"node_modules\" todo-lines.txt",
+     "exitCode": 0,
+     "text": "./src/app.ts:12:  // TODO: show an error message\n./src/app.ts:48:  // TODO: remove this after the update\n./src/cart.ts:7:// TODO: round the total\n./src/menu.ts:21:  // TODO: close with the Escape key\n./src/cart.ts:33:  // TODO: support other currencies\n./src/cart.ts:58:  // TODO: translate this text\n./tests/cart.test.ts:5:// TODO: test an empty cart\n"
+    },
+    {
+     "source": "cut -d: -f1",
+     "exitCode": 0,
+     "text": "./src/app.ts\n./src/app.ts\n./src/cart.ts\n./src/menu.ts\n./src/cart.ts\n./src/cart.ts\n./tests/cart.test.ts\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "./src/app.ts\n./src/app.ts\n./src/cart.ts\n./src/cart.ts\n./src/cart.ts\n./src/menu.ts\n./tests/cart.test.ts\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      2 ./src/app.ts\n      3 ./src/cart.ts\n      1 ./src/menu.ts\n      1 ./tests/cart.test.ts\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      3 ./src/cart.ts\n      2 ./src/app.ts\n      1 ./tests/cart.test.ts\n      1 ./src/menu.ts\n"
+    },
+    {
+     "source": "head -10",
+     "exitCode": 0,
+     "text": "      3 ./src/cart.ts\n      2 ./src/app.ts\n      1 ./tests/cart.test.ts\n      1 ./src/menu.ts\n"
+    }
+   ]
+  },
+  {
    "pipeline": "cat access.log | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -5",
    "steps": [
     {
@@ -395,6 +500,36 @@
      "source": "awk -F, '$1 != name { if (name) print name, sum; name = $1; sum = 0 } { sum += $3 } END { print name, sum }'",
      "exitCode": 0,
      "text": "Asha 2560\nBen 914.5\nÉmile 15\nचित्रा 400\n"
+    }
+   ]
+  },
+  {
+   "pipeline": "grep -oE \"error TS[0-9]+\" tsc-output.txt | sort | uniq -c | sort -rn | head -5",
+   "steps": [
+    {
+     "source": "grep -oE \"error TS[0-9]+\" tsc-output.txt",
+     "exitCode": 0,
+     "text": "error TS2322\nerror TS7006\nerror TS2339\nerror TS2322\nerror TS2322\nerror TS2305\nerror TS7006\nerror TS2339\nerror TS2322\n"
+    },
+    {
+     "source": "sort",
+     "exitCode": 0,
+     "text": "error TS2305\nerror TS2322\nerror TS2322\nerror TS2322\nerror TS2322\nerror TS2339\nerror TS2339\nerror TS7006\nerror TS7006\n"
+    },
+    {
+     "source": "uniq -c",
+     "exitCode": 0,
+     "text": "      1 error TS2305\n      4 error TS2322\n      2 error TS2339\n      2 error TS7006\n"
+    },
+    {
+     "source": "sort -rn",
+     "exitCode": 0,
+     "text": "      4 error TS2322\n      2 error TS7006\n      2 error TS2339\n      1 error TS2305\n"
+    },
+    {
+     "source": "head -5",
+     "exitCode": 0,
+     "text": "      4 error TS2322\n      2 error TS7006\n      2 error TS2339\n      1 error TS2305\n"
     }
    ]
   },

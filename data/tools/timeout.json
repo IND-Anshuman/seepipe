@@ -1,0 +1,13 @@
+{
+  "does": "Stops a command that runs for too long.",
+  "with": "Runs a command, and stops it after `{1}` (seconds, if there is no letter).",
+  "wraps": true,
+  "options": {
+    "-k <time>": "stops it by force after this much more time",
+    "--kill-after <time>": "stops it by force after this much more time",
+    "-s <signal>": "sets how the command is stopped",
+    "--signal <signal>": "sets how the command is stopped",
+    "--foreground": "lets the command read from the terminal",
+    "--preserve-status": "reports how the command itself ended"
+  }
+}

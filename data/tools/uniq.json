@@ -1,0 +1,9 @@
+{
+  "options": {
+    "-i": "ignores capital or small letters",
+    "-f <number>": "skips the first words when comparing",
+    "-s <number>": "skips the first characters when comparing",
+    "-w <number>": "compares only the first characters",
+    "-c": "counts the lines"
+  }
+}

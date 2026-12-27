@@ -15,7 +15,7 @@ interface Props {
   found: Found | undefined;
   wanted: string;
   onSelect(selection: Selection): void;
-  onSkip(index: number): void;
+  onSkip?: (index: number) => void;
 }
 
 export function Columns({ view, steps, skipped, path, selection, found, wanted, onSelect, onSkip }: Props) {
@@ -64,7 +64,7 @@ export function Columns({ view, steps, skipped, path, selection, found, wanted, 
         key={c.step ? c.step.index : "input"}
         column={c}
         index={i}
-        linesIn={columns[i - 1]?.lines.length}
+        linesIn={columns[i - 1]?.origin?.mark === "none" ? undefined : columns[i - 1]?.lines.length}
         before={columns[i - 1]?.lines}
         dropped={next && next.input === null ? next.dropped : undefined}
         marked={path?.[i] ?? undefined}
@@ -88,7 +88,7 @@ export function Columns({ view, steps, skipped, path, selection, found, wanted, 
                 <header>
                   <div class="title">
                     <h2><span>{step.index + 1}</span> <s>{step.source}</s></h2>
-                    <button type="button" data-skip={step.index} onClick={() => onSkip(step.index)} aria-label={`Put back step ${step.index + 1}`}>Put back</button>
+                    <button type="button" data-skip={step.index} onClick={() => onSkip?.(step.index)} aria-label={`Put back step ${step.index + 1}`}>Put back</button>
                   </div>
                   <p>Skipped. The lines pass by unchanged.</p>
                 </header>

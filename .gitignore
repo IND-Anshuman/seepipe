@@ -4,3 +4,4 @@ dist/
 test-results/
 # Drafts of issues and posts. They are sent by hand.
 launch/
+package/

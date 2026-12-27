@@ -1,0 +1,33 @@
+{
+  "options": {
+    "-s": "hides progress and errors",
+    "--silent": "hides progress and errors",
+    "-S": "still shows errors",
+    "--show-error": "still shows errors",
+    "-L": "follows an address that has moved",
+    "--location": "follows an address that has moved",
+    "-f": "prints nothing when the server reports an error",
+    "--fail": "prints nothing when the server reports an error",
+    "-o <file>": "saves the answer in a file",
+    "-O": "saves the answer under its own name",
+    "-H <header>": "adds a header to the request",
+    "--header <header>": "adds a header to the request",
+    "-X <method>": "sets the kind of request, such as POST",
+    "-d <data>": "sends this data",
+    "--data <data>": "sends this data",
+    "--data-raw <data>": "sends this data exactly as written",
+    "--json <data>": "sends this JSON",
+    "-I": "asks only for the headers",
+    "-i": "also prints the headers",
+    "-v": "prints every detail of the exchange",
+    "-k": "does not check the certificate of the server",
+    "-u <user>": "signs in with this name",
+    "-A <name>": "says which program is asking",
+    "-w <format>": "prints facts about the request afterwards",
+    "-m <seconds>": "gives up after this time",
+    "--max-time <seconds>": "gives up after this time",
+    "--connect-timeout <seconds>": "gives up if there is no connection by then",
+    "--retry <number>": "tries again after some errors",
+    "--compressed": "asks for a compressed answer"
+  }
+}

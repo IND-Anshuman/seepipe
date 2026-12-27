@@ -1,0 +1,8 @@
+{
+  "does": "Shows how much space is free on each disk.",
+  "options": {
+    "-h": "shows sizes such as 4K or 2M",
+    "-T": "also shows the type of each disk",
+    "-i": "counts files, not space"
+  }
+}

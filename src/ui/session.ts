@@ -14,6 +14,8 @@ export interface Column {
   /** How this column's lines came from the column before. Arrives a little after the lines. */
   links?: Links;
   states: (LineState | undefined)[];
+  /** In the live view: where the lines come from. `note` is a sentence of ours, with other people's text between backticks. */
+  origin?: { mark: "real" | "calculated" | "none"; note?: string };
 }
 export interface View {
   columns: Column[];

@@ -1,0 +1,6 @@
+{
+  "options": {
+    "-q": "leaves out the file names",
+    "-v": "always shows the file name"
+  }
+}

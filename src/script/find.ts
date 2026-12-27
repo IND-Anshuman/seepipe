@@ -85,6 +85,16 @@ function label(parser: Psh, source: string, span: Span, steps: Span[]): Pick<Pip
   return { label: "needs-text", command: rest, paste: first };
 }
 
+/** Why a step cannot run here with only the lines that go into it, or undefined when it can. */
+export function needsMore(parser: Psh, source: string): string | undefined {
+  const parsed = parsePipeline(parser, source);
+  if (!parsed.ok) return parsed.problem.message;
+  const step = parsed.steps[0]!, reason = unknownValue(parser, source) ?? whyNot(step);
+  if (reason) return reason;
+  if (step.writes.length) return `\`${step.command}\` changes files on your computer.`;
+  return inputsOf(parsed.steps).files.length ? `\`${step.command}\` reads files on your computer.` : undefined;
+}
+
 /** Variables get their value when the script runs, so nobody can know it here. */
 function unknownValue(parser: Psh, source: string): string | undefined {
   const { json } = parser.parse(source, { outline: true });
@@ -97,6 +107,7 @@ function whyNot(step: Step): string | undefined {
   if (!TEXT_TOOLS.has(step.command)) return `seepipe cannot run \`${step.command}\`.`;
   if (step.command === "xargs") {
     const started = parseOptions(step)?.operands[0];
+    if (started && !TEXT_TOOLS.has(started)) return `seepipe cannot run \`${started}\`.`;
     if (started && !FOR_XARGS.has(started)) return `\`xargs ${started}\` needs files on your computer.`;
   }
   // A pattern such as *.log, a folder, or a name that is not known yet.

@@ -1,0 +1,6 @@
+{
+  "options": {
+    "-n": "does not end the line",
+    "-e": "understands codes such as \\n for a new line"
+  }
+}

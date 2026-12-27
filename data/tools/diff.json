@@ -1,0 +1,12 @@
+{
+  "options": {
+    "-u": "shows the lines around each change",
+    "-r": "compares whole folders",
+    "-q": "only says which files are different",
+    "-y": "shows both files side by side",
+    "-w": "ignores all spaces",
+    "-b": "ignores changes in the number of spaces",
+    "-i": "ignores capital or small letters",
+    "-B": "ignores blank lines"
+  }
+}

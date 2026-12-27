@@ -1,5 +1,7 @@
-// Records docs/seepipe.gif and docs/seepipe.mp4, and takes public/preview.png, from the built page. Needs ffmpeg: npm run build && npm run recording
-// Every frame is a picture taken after one small step, so the result is the same on a fast and a slow computer.
+// Records docs/seepipe.gif and docs/seepipe.mp4 from the finished package, and takes public/preview.png from the website.
+// Needs ffmpeg and Bash: npm run build && npm run package && npm run recording
+// The agent is pretended, but seepipe, the command and its lines are real. Every frame is a picture taken after one small step,
+// so the result is the same on a fast and a slow computer.
 import { chromium, type Locator } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -7,21 +9,34 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { preview } from "vite";
+import { startAgent } from "../tests/live/agent.ts";
 
-const FPS = 20, SIZE = { width: 1380, height: 860 }; // wide enough for six columns
-const PIPELINE = "cat access.log | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -5";
-const server = await preview({ preview: { port: 4175 } }), browser = await chromium.launch();
+const FPS = 20, SIZE = { width: 1380, height: 860 };
+const browser = await chromium.launch(), folder = mkdtempSync(join(tmpdir(), "seepipe-"));
+
+// The preview that other sites show.
+const server = await preview({ preview: { port: 4175 } }), site = await browser.newPage({ viewport: SIZE, deviceScaleFactor: 1.5, colorScheme: "light" });
+await site.goto(server.resolvedUrls!.local[0]!);
+await site.waitForFunction(() => /^Finished/.test(document.querySelector("[role=status]")!.textContent!));
+await site.waitForTimeout(300);
+await site.screenshot({ path: fileURLToPath(new URL("../public/preview.png", import.meta.url)), clip: { x: 0, y: 0, width: SIZE.width, height: Math.round(SIZE.width / 1.905) } });
+await site.close();
+await server.close();
+
+const LOG = ["cart.ts(8,14): error TS2339", "app.ts(12,5): error TS2322", "menu.ts(16,7): error TS7006", "cart.ts(19,3): error TS2322", "note: 6 files checked", "user.ts(22,18): error TS2339", "cart.ts(27,21): error TS2322", "app.ts(31,9): error TS7006", "user.ts(40,3): error TS2322", "menu.ts(4,10): error TS2305"];
+const COMMAND = "grep 'error TS' build.log | sed 's/.*error //' | sort | uniq -c | sort -rn | head -3";
+const agent = await startAgent();
+writeFileSync(join(agent.project, "build.log"), LOG.join("\n") + "\n");
 const page = await browser.newPage({ viewport: SIZE, deviceScaleFactor: 1.5, colorScheme: "light" });
-const folder = mkdtempSync(join(tmpdir(), "seepipe-")), done = () => page.waitForFunction(() => /^Finished/.test(document.querySelector("[role=status]")!.textContent!));
-let frames = 0, x = 700, y = 420, last: Buffer;
-
-await page.goto(server.resolvedUrls!.local[0]!);
-await done();
-const box = page.getByLabel("Pipeline"), run = page.getByRole("button", { name: "Run" });
-await box.fill("cat access.log");
-await run.click();
-await done();
-await page.getByRole("region", { name: "Step 2" }).waitFor({ state: "detached" });
+let frames = 0, x = 900, y = 560, last: Buffer;
+await page.goto(agent.address);
+await page.getByRole("button", { name: "Save the lines…" }).click();
+await page.getByRole("button", { name: "Yes, save the lines" }).click();
+await page.getByText("Saving the lines between the steps.").waitFor();
+await agent.runs("1", "ls", "List the files");
+await agent.runs("2", "wc -l < build.log", "Count the lines of the build log");
+await agent.runs("3", "head -c 300 build.log", "Look at the build log");
+await page.getByRole("heading", { name: "Look at the build log" }).waitFor();
 await page.evaluate(() => {
   (document.activeElement as HTMLElement).blur();
   const pointer = document.createElement("div");
@@ -54,29 +69,23 @@ async function moveTo(target: Locator, seconds: number, dx = 0.5) {
 const click = () => page.mouse.click(x, y);
 const line = (step: number, text: string) => page.getByRole("region", { name: `Step ${step}` }).locator("button[data-line]", { hasText: text }).first();
 
-await hold(0.8);
-await moveTo(box, 0.7, 0.3);
-await click();
-await box.selectText();
-await hold(0.4);
-await box.fill(PIPELINE);
-await hold(1.3);
-await moveTo(run, 0.7);
-await click();
-await done();
-await page.getByRole("region", { name: "Step 6" }).waitFor();
+await hold(1.4);
+agent.says("4", COMMAND, "Find the most common type errors");
+await page.getByRole("heading", { name: "Find the most common type errors" }).waitFor();
 await hold(1.6);
-await moveTo(line(6, "203.0.113.7"), 0.9, 0.6);
+await agent.starts("4", COMMAND);
+await page.getByText("Calculated by seepipe").waitFor();
+await page.waitForTimeout(500);
+await hold(3);
+await moveTo(line(6, "TS2322"), 1, 0.4);
 await click();
-// The shape that other sites use for previews.
-await page.screenshot({ path: fileURLToPath(new URL("../public/preview.png", import.meta.url)), clip: { x: 0, y: 0, width: SIZE.width, height: Math.round(SIZE.width / 1.905) } });
-await hold(3.6);
-await moveTo(line(1, "198.51.100.23"), 1.2, 0.1); // the line is wider than its column
+await hold(3.8);
+await moveTo(line(1, "cart.ts(8,14)"), 1.2, 0.3);
 await click();
-await hold(3.6);
+await hold(3.4);
 
 await browser.close();
-await server.close();
+agent.close();
 const input = ["-loglevel", "error", "-y", "-framerate", String(FPS), "-i", join(folder, "%04d.png")], out = (name: string) => fileURLToPath(new URL(`../docs/${name}`, import.meta.url));
 execFileSync("ffmpeg", [...input, "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "18", "-movflags", "+faststart", out("seepipe.mp4")]);
 execFileSync("ffmpeg", [...input, "-vf", `scale=${SIZE.width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, out("seepipe.gif")]);

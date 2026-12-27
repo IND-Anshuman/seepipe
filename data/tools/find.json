@@ -1,0 +1,24 @@
+{
+  "options": {
+    "-name <pattern>": "keeps only names that match",
+    "-iname <pattern>": "keeps names that match, in capital or small letters",
+    "-path <pattern>": "keeps only paths that match",
+    "-type <type>": "keeps only files (f) or folders (d)",
+    "-maxdepth <number>": "goes only this many folders deep",
+    "-mindepth <number>": "skips the first levels",
+    "-not": "turns the next test around",
+    "-size <size>": "keeps only files of this size",
+    "-mtime <days>": "keeps files by the days since they changed",
+    "-mmin <minutes>": "keeps files by the minutes since they changed",
+    "-newer <file>": "keeps files that changed after this one",
+    "-empty": "keeps only empty files and folders",
+    "-prune": "does not look inside this folder",
+    "-print": "prints the name",
+    "-print0": "ends each name with an invisible NUL character",
+    "-printf <format>": "prints the parts you choose",
+    "-delete": "deletes what it finds",
+    "-exec <command>": "runs a command for what it finds",
+    "-o": "accepts either of two tests",
+    "-regex <pattern>": "keeps only paths that match this pattern"
+  }
+}

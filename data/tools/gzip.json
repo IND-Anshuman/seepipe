@@ -1,0 +1,15 @@
+{
+  "does": "Compresses data.",
+  "options": {
+    "-c": "prints the result and keeps the file",
+    "-d": "unpacks",
+    "-k": "keeps the original file",
+    "-9": "compresses as much as possible",
+    "-1": "compresses as fast as possible",
+    "-n": "does not store the name and time",
+    "-l": "shows the size before and after",
+    "-t": "only checks the file",
+    "-f": "replaces files that exist",
+    "-r": "includes all files in a folder"
+  }
+}

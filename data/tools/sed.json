@@ -1,0 +1,12 @@
+{
+  "options": {
+    "-n": "prints only what the program asks for",
+    "-E": "uses extended patterns, where | and + need no \\",
+    "-r": "uses extended patterns, where | and + need no \\",
+    "-i": "changes the file itself and prints nothing",
+    "-e <program>": "adds one more edit",
+    "-s": "treats each file on its own",
+    "-z": "uses NUL characters as line ends",
+    "-f <file>": "reads the program from a file"
+  }
+}
