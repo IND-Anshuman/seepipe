@@ -19,7 +19,7 @@ const settings = () => join(project, ".claude/settings.local.json");
 const own = (...path: string[]) => join(home, ".seepipe", ...path);
 
 beforeEach(async () => {
-  home = mkdtempSync(join(tmpdir(), "seepipe-home-"));
+  home = mkdtempSync(join(tmpdir(), "seepipe-home~1-")); // Windows writes long names like this, such as RUNNER~1
   project = mkdtempSync(join(tmpdir(), "seepipe-project-"));
   log = join(folderFor(home, project, {}), "s.jsonl");
   mkdirSync(dirname(log), { recursive: true });
@@ -106,8 +106,9 @@ describe.skipIf(!bash)("saving", { timeout: 30_000 }, () => {
     const { commands } = await watch();
     say("slow", "(echo 1; sleep 2; echo 2) | cat | cat");
     const ran = wrapped("(echo 1; sleep 2; echo 2) | cat | cat");
-    await soon(() => expect(commands.get("slow")!.saved?.[1]).toBe(2));
-    expect(commands.get("slow")!.state).toBe("running");
+    // On macOS the lines are saved when the step ends. docs/live.md says so.
+    if (process.platform !== "darwin") await soon(() => expect(commands.get("slow")!.saved?.[1]).toBe(2));
+    await soon(() => expect(commands.get("slow")!.state).toBe("running"));
     await ran;
     await soon(() => expect(commands.get("slow")!.saved?.[1]).toBe(4));
   });
@@ -210,7 +211,7 @@ describe.skipIf(!bash)("saving", { timeout: 30_000 }, () => {
 const DIFFICULT = [
   "sort a.txt | uniq -c", "cat 'my file.txt' | tr x X", "cat a.txt|sort|uniq", "cat a.txt |\n  sort |\n  uniq -d", "cat a.txt | # note's | here\n sort", "printf '%s\\n' \"a|b\" 'c|d' | cut -d'|' -f1",
   "echo \"it's\" | sed 's/'\"'\"'/-/'", "echo a | 'sort'", "echo é日本 | cat; echo 'ü|ü' | tr '|' ' '", "sort a.txt | nosuchcmd | cat", "nosuchcmd | cat; echo $?", "false | true; echo $?; true | false; echo $?",
-  "set -o pipefail; false | cat; echo $?; (exit 7) | cat", "set -e; false | cat; echo after; cat a.txt | grep zzz; echo never", "yes | head -3", "seq 100000 | head -2", "set -o pipefail; seq 100000 | head -1; echo $?", "seq 1 300000 | tail -1 | wc -c",
+  "set -o pipefail; false | cat; echo $?; (exit 7) | cat", "set -e; false | cat; echo after; cat a.txt | grep zzz; echo never", "yes | head -3", "seq 100000 | head -2", "set -o pipefail; seq 100000 | head -1; echo $?", "set -o pipefail; seq 100000 | { sleep 0.5; head -1; }; echo $?", "seq 1 300000 | tail -1 | wc -c",
   "cat bin.dat | wc -c", "cat bin.dat | od -c", "cat win.txt | od -c", "printf 'no newline' | cat", "printf '' | wc -l", "echo a |& cat; ls /none |& wc -l", "ls /none 2>&1 | wc -l", "{ echo out; echo err >&2; } | tr a-z A-Z",
   "cat a.txt | while read -r a b; do echo \"$b-$a\"; done", "n=0; cat a.txt | while read -r x; do n=$((n+1)); done; echo $n", "for f in a.txt win.txt; do wc -l < $f | tr -d ' '; done", "f() { sort | uniq; }; cat a.txt | f", "if cat a.txt | grep -q b; then echo yes; fi",
   "x=$(cat a.txt | sort | head -1); echo \"[$x]\"", "echo `echo a | tr a b`", "diff <(sort a.txt | uniq) <(cat a.txt | uniq)", "cat <<E | sort\nb\na's | x\nE\necho end | cat", "cat <<'E' | grep -v \"it's\"\nit's $HOME\nno $HOME\nE",
