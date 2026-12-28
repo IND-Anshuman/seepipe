@@ -1,6 +1,6 @@
 # Design: explain the whole command
 
-**Status: approved on 28 December 2026.** The steps are in [whole-command-plan.md](whole-command-plan.md).
+**Status: built on 28 December 2026.** Tested on Windows. The steps are in [whole-command-plan.md](whole-command-plan.md).
 One thing changed after the approval: `then` and `else` are now separated, see section 11.
 
 ## 1. What it is for
@@ -181,16 +181,16 @@ without a sentence say so, as now.
 
 **Done when**
 
-- [ ] Every command in the project's logs that the parser can read is shown completely.
-- [ ] At least 95% of the single commands have a sentence, instead of 82%, counted in the same way.
-- [ ] The tests of section 9 pass on Windows, Linux and macOS.
+- [x] Every command in the project's logs that the parser can read is shown completely: all 474.
+- [x] At least 95% of the single commands have a sentence, instead of 82%, counted in the same way: 4,688 of 4,761 (98%).
+- [ ] The tests of section 9 pass on Windows, Linux and macOS. CI runs them after the next push.
 
 ## 11. Choices I made for you to check
 
 1. **It comes before the launch.** The plan had `&&` and `;` after it, as version 1.1. Only the explanation moves
    forward, not running them.
 2. **"Changes something" replaces "Changes files",** because the parser uses the same kind for `kill` and `docker rm`.
-3. **`git add`, `git commit` and even `git fetch` get a warning mark,** the same as `git reset --hard`. The parser does not tell them apart,
-   and a list of "harmless" Git commands could be wrong.
+3. **`git add`, `git commit` and even `git fetch` get a warning mark,** the same as `git reset --hard`. The parser does not
+   tell them apart, and a list of "harmless" Git commands could be wrong.
 4. **`then` and `else` are separated.** The approved text said that the parser cannot tell them apart. That was my mistake:
    it can, so seepipe shows it.

@@ -86,7 +86,7 @@ Decisions made with this update:
 
 | Version | Feature | Who it attracts | Start when |
 |---|---|---|---|
-| 1.1 | `>`, `&&`, `;`, `$(…)`, with a view of the files a command would change | People checking AI-written commands | The refusal message is a common complaint |
+| 1.1 | Running `>`, `&&`, `;` and `$(…)` in the browser version. The live version [explains them](whole-command.md) since 28 December 2026 | People checking AI-written commands | The refusal message is a common complaint |
 | 1.2 | **Portability warnings:** "this `sed -i` fails on macOS" | Anyone who writes scripts; one rule per file, so easy to contribute | 5 or more outside contributors, or repeated requests |
 | 1.3 | **Embed on other sites:** `<see-pipe>` in blogs, docs and courses | Teachers and writers, who bring readers | Someone asks to embed it |
 | ~~2.0~~ | ~~Command-line version in Rust~~ | | Replaced by the live version, Phase 4b |

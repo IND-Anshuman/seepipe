@@ -37,12 +37,13 @@ $ npx seepipe
 
 1. `npx seepipe`, run in a project folder, opens the page and follows the newest Claude Code session there. It
    moves to a new session by itself.
-2. A command appears about a second after it starts, with the agent's own label and one sentence for each step.
+2. A command appears about a second after it starts, with the agent's own label and one sentence for each part.
+   Parts that change something are marked. See [whole-command.md](whole-command.md).
 3. The newest command is shown in full until you choose another one. Then the page stays on your choice.
 4. With saving on, lines appear while the command runs. (On macOS, when a step ends.) Clicking a line follows it, as it does now.
 5. With saving off, everything works as it does today: you see the explanations, and can paste text.
 
-Commands without a `|` are listed in one line. This stays a view of shell commands, not a session viewer.
+This stays a view of shell commands, not a session viewer.
 
 ## 3. Ways to do it
 
