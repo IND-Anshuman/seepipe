@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { readStep } from "../src/parser/parse.ts";
+import { outlineOf, stepOf, type Simple } from "../src/script/outline.ts";
 import { explainStep, type Tool } from "../src/view/explain.ts";
 import { parser } from "./helpers.ts";
 
@@ -61,6 +62,17 @@ describe("everyday commands", () => {
   test("the everyday commands and their usual options are described", () => {
     for (const source of ["mkdir -p a", "cp -r a b", "cp -a a b", "mv -f a b", "ln -s a b", "chmod -R 755 a", "touch a", "kill -9 1", "sleep 1", "wait", "cmp -s a b", "du -sh a", "mktemp -d", "which a", "read -r x", "set -e", "break", "export A=1", "source a", "command -v a", "exec a", "bash -c a", "sh a", "sudo -u me a", "rm -rf a", "[ -f a ]", "[ -z a ]", "test 1 -eq 2"])
       expect([source, explain(source).sentence !== undefined, explain(source).options.filter((o) => !o.text)]).toEqual([source, true, []]);
+  });
+});
+
+describe("parts of a whole command", () => {
+  test.each([["X=5", "Sets the variable `X`."], ["X=5 Y=6", "Sets the variables `X` and `Y`."], ["> f", "Makes an empty file, or empties the one that is there."]])("%s", (source, sentence) =>
+    expect(explain(source)).toEqual({ sentence, options: [] }));
+  const call = (source: string) => stepOf(parser, outlineOf(parser, source)!.at(-1) as Simple);
+  test("a call of the command's own function", () => {
+    expect(explainStep(call("f() { a; }; f -x"))).toEqual({ sentence: "Runs the function `f` from this command.", options: [] });
+    expect(call("f() { a; }; f").effects.marks).toEqual([]);
+    expect(call("f() { a; }; f > out").effects.marks).toEqual(["changes"]);
   });
 });
 

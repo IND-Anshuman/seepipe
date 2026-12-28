@@ -22,6 +22,8 @@ export interface Step {
   effects: Effects;
   /** The variables it sets, when it has no other words. Empty for a lone `> file`. undefined when it has words. */
   sets?: string[];
+  /** It calls a function that the same command defines. */
+  ownFunction?: true;
   /** True when the output is different on every run, such as `date`. */
   varies: boolean;
 }

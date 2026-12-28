@@ -25,6 +25,11 @@ export interface Explained {
 const files = import.meta.glob<Tool>("../../data/tools/*.json", { eager: true, import: "default" });
 
 export function explainStep(step: Step): Explained {
+  if (step.ownFunction) return { sentence: `Runs the function ${code(step.command)} from this command.`, options: [] };
+  if (step.sets) {
+    const sentence = step.sets.length ? `Sets the variable${step.sets.length > 1 ? "s" : ""} ${step.sets.map(code).join(" and ")}.` : step.writes.length ? "Makes an empty file, or empties the one that is there." : undefined;
+    return { sentence, options: [] };
+  }
   const tool = files[`../../data/tools/${ALIASES[step.command] ?? step.command}.json`], told = new Set<string>(), sentence = describeStep(step, told);
   const names = (options: Tool["options"]) => new Map(Object.entries(options ?? {}).map(([name, text]) => [name.split(" ")[0]!, text]));
   // The parser knows the options of the text tools better, such as `head -5`, which means `head -n 5`.
