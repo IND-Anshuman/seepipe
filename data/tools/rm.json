@@ -1,0 +1,10 @@
+{
+  "options": {
+    "-r": "deletes folders with everything in them",
+    "-R": "deletes folders with everything in them",
+    "-f": "never asks, and ignores files that are missing",
+    "-i": "asks before each file",
+    "-d": "deletes empty folders",
+    "-v": "prints each file it deletes"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "does": "Replaces the shell with a command, or changes where its output goes.",
+  "with": "Replaces the shell with `{1}`.",
+  "wraps": true,
+  "options": {
+    "-c": "runs the command with no variables",
+    "-a <name>": "gives the command this name",
+    "-l": "starts the command as a login shell"
+  }
+}

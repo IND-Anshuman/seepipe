@@ -1,0 +1,12 @@
+{
+  "does": "Sends a signal to processes, usually to stop them.",
+  "options": {
+    "-9": "stops the process by force, so it cannot clean up",
+    "-KILL": "stops the process by force, so it cannot clean up",
+    "-TERM": "asks the process to stop, which is the usual way",
+    "-0": "only checks whether the process exists",
+    "-<number>": "sends the signal with this number",
+    "-s <signal>": "sends this signal",
+    "-l": "lists the names of the signals"
+  }
+}

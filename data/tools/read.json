@@ -1,0 +1,12 @@
+{
+  "does": "Reads input, usually one line, into variables.",
+  "options": {
+    "-r": "keeps backslashes as they are",
+    "-p <text>": "shows this text first",
+    "-s": "does not show what is typed",
+    "-t <seconds>": "gives up after this many seconds",
+    "-n <number>": "stops after this many characters",
+    "-d <character>": "reads until this character, not until a new line",
+    "-a <name>": "puts the words into a list with this name"
+  }
+}

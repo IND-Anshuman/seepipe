@@ -1,0 +1,4 @@
+{
+  "does": "Runs the commands of a file in this shell, so they can change its variables.",
+  "with": "Runs the commands of `{1}` in this shell, so they can change its variables."
+}

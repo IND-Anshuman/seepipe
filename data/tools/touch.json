@@ -1,0 +1,11 @@
+{
+  "does": "Changes the dates of files, or makes empty ones.",
+  "options": {
+    "-c": "does not make files that are missing",
+    "-a": "only changes the time when it was last read",
+    "-m": "only changes the time when it was last changed",
+    "-d <date>": "uses this date instead of now",
+    "-t <time>": "uses this time instead of now",
+    "-r <file>": "uses the dates of this file"
+  }
+}

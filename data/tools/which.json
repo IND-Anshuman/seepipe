@@ -1,0 +1,6 @@
+{
+  "does": "Prints the path of the program that each name would run.",
+  "options": {
+    "-a": "prints every match, not only the first"
+  }
+}

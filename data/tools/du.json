@@ -1,0 +1,12 @@
+{
+  "does": "Shows how much space files and folders use.",
+  "options": {
+    "-s": "shows only the total for each name",
+    "-h": "shows sizes such as 4K or 2M",
+    "-c": "adds a total at the end",
+    "-a": "shows files too, not only folders",
+    "-d <number>": "goes only this many folders deep",
+    "--max-depth <number>": "goes only this many folders deep",
+    "--exclude <pattern>": "leaves out files that match"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "does": "Makes new folders.",
+  "options": {
+    "-p": "also makes the folders above it, and accepts folders that exist",
+    "-m <mode>": "sets the permissions, such as 755",
+    "-v": "prints each folder it makes"
+  }
+}

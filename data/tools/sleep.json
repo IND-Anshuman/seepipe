@@ -1,0 +1,4 @@
+{
+  "does": "Waits for a while.",
+  "with": "Waits for `{1}` (seconds, if there is no letter)."
+}

@@ -1,0 +1,9 @@
+{
+  "does": "Runs a command, or says what a name stands for.",
+  "wraps": true,
+  "options": {
+    "-v": "only prints what the name stands for",
+    "-V": "only describes what the name stands for, in more words",
+    "-p": "searches the standard folders, not your PATH"
+  }
+}

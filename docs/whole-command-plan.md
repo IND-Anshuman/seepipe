@@ -285,7 +285,7 @@ const WHOLE = 'cd app && rm -rf dist\nnpm test 2>&1 | grep FAIL > failed.txt\nfo
 
 ### Task 4: Descriptions
 
-**Files:** Create `data/tools/<name>.json` for `cd`, `mkdir`, `touch`, `cp`, `mv`, `ln`, `chmod`, `kill`, `sleep`, `wait`, `cmp`, `du`,
+**Files:** Create `data/tools/<name>.json` and `descriptions/cmp.ts`, for `cd`, `mkdir`, `touch`, `cp`, `mv`, `ln`, `chmod`, `kill`, `sleep`, `wait`, `cmp`, `du`,
 `mktemp`, `which`, `read`, `set`, `break`, `export`, `source`, `command`, `exec`, `test`, `bash`, `sudo` and `rm`. Modify
 `src/view/describe.ts` (`ALIASES`), `tests/explain.test.ts`.
 

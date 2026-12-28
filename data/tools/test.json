@@ -1,0 +1,24 @@
+{
+  "does": "Checks whether something is true.",
+  "options": {
+    "-e": "checks whether the name exists",
+    "-f": "checks whether it is a normal file",
+    "-d": "checks whether it is a folder",
+    "-s": "checks whether it is a file that is not empty",
+    "-L": "checks whether it is a symbolic link",
+    "-h": "checks whether it is a symbolic link",
+    "-r": "checks whether you may read it",
+    "-w": "checks whether you may change it",
+    "-x": "checks whether you may run it",
+    "-z": "checks whether the text is empty",
+    "-n": "checks whether the text is not empty",
+    "-eq": "checks whether two numbers are equal",
+    "-ne": "checks whether two numbers are different",
+    "-lt": "checks whether the first number is smaller",
+    "-le": "checks whether the first number is smaller or equal",
+    "-gt": "checks whether the first number is larger",
+    "-ge": "checks whether the first number is larger or equal",
+    "-nt": "checks whether the first file is newer",
+    "-ot": "checks whether the first file is older"
+  }
+}

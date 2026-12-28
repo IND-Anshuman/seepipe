@@ -1,0 +1,8 @@
+{
+  "does": "Makes a new file or folder with a unique name, and prints the name.",
+  "options": {
+    "-d": "makes a folder, not a file",
+    "-p <folder>": "puts it in this folder",
+    "-q": "prints no error messages"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "does": "Stops the loop that it is in.",
+  "with": "Stops `{1}` loops around it, from the inside out."
+}

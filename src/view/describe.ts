@@ -15,7 +15,7 @@ export interface Words {
 export type Describe = (words: Words) => string;
 
 const files = import.meta.glob<Describe>("../../descriptions/*.ts", { eager: true, import: "default" });
-export const ALIASES: Record<string, string> = { egrep: "grep", fgrep: "grep", gawk: "awk" };
+export const ALIASES: Record<string, string> = { egrep: "grep", fgrep: "grep", gawk: "awk", "[": "test", sh: "bash", ".": "source" };
 
 /**
  * One plain sentence about a step, or undefined when nobody has written one for its command.

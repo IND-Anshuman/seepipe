@@ -50,6 +50,20 @@ describe("our own sentences", () => {
   });
 });
 
+describe("everyday commands", () => {
+  test.each([
+    ["cd app", "Goes to the folder `app`."], ["cd", "Goes to another folder."], ['cd "$S"', "Goes to another folder."], ["cd -", "Goes to another folder."],
+    ['mv "$f" old/', "Moves files, or gives them a new name."], ["mkdir -p a", "Makes new folders."], ["cp -r a b", "Copies files or folders."],
+    ["[ -f a ]", "Checks whether something is true."], ["sleep 5", "Waits for `5` (seconds, if there is no letter)."],
+  ])("%s", (source, sentence) => expect(explain(source).sentence).toBe(sentence));
+  test("a word that is only known at run time does not hide what rm does", () =>
+    expect(options('rm -rf "$x"')).toEqual({ "-r": expect.stringMatching(/folder/), "-f": expect.any(String) }));
+  test("the everyday commands and their usual options are described", () => {
+    for (const source of ["mkdir -p a", "cp -r a b", "cp -a a b", "mv -f a b", "ln -s a b", "chmod -R 755 a", "touch a", "kill -9 1", "sleep 1", "wait", "cmp -s a b", "du -sh a", "mktemp -d", "which a", "read -r x", "set -e", "break", "export A=1", "source a", "command -v a", "exec a", "bash -c a", "sh a", "sudo -u me a", "rm -rf a", "[ -f a ]", "[ -z a ]", "test 1 -eq 2"])
+      expect([source, explain(source).sentence !== undefined, explain(source).options.filter((o) => !o.text)]).toEqual([source, true, []]);
+  });
+});
+
 const folder = new URL("../data/tools/", import.meta.url);
 describe("the files in data/tools", () => {
   test.each(readdirSync(folder))("%s follows docs/describing-a-command.md", (file) => {

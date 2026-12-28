@@ -1,0 +1,6 @@
+{
+  "does": "Waits for commands in the background to finish.",
+  "options": {
+    "-n": "waits only until the next one finishes"
+  }
+}

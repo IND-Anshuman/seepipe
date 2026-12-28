@@ -1,0 +1,8 @@
+{
+  "does": "Goes to another folder.",
+  "with": "Goes to the folder `{1}`.",
+  "options": {
+    "-P": "uses the real folder, not the links that lead to it",
+    "-L": "follows links, which is the usual way"
+  }
+}

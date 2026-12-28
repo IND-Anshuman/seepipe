@@ -1,0 +1,10 @@
+{
+  "does": "Changes settings or arguments of the shell, or shows its variables.",
+  "options": {
+    "-e": "stops at the first command that fails",
+    "-u": "treats unset variables as an error",
+    "-x": "prints each command before it runs",
+    "-v": "prints each line as it is read",
+    "-o <name>": "turns on the setting with this name"
+  }
+}
