@@ -142,7 +142,7 @@ export type Node = Simple | Pipe | Group | Other;
 
 /** undefined when the command cannot be read or is longer than MAX_SCRIPT. */
 export function outlineOf(parser: Psh, source: string): Node[] | undefined;
-export function stepOf(parser: Psh, node: Simple, index?: number): Step; // readStep, with ownFunction and index
+export function stepOf(parser: Psh, node: Simple): Step; // readStep, with ownFunction
 export function rowsIn(nodes: Node[]): number; // simple commands and others, at every depth
 // Step in src/parser/types.ts
 ownFunction?: true;

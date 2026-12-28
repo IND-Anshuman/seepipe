@@ -2,6 +2,7 @@ import { afterAll, describe, expect, test } from "vitest";
 import { planOf } from "../../src/live/plan.ts";
 import { viewOf } from "../../src/live/view.ts";
 import { MAX_SAVED } from "../../src/live/messages.ts";
+import { outlineOf, stepOf, type Pipe } from "../../src/script/outline.ts";
 import { trace } from "../../src/view/trace.ts";
 import { bytes, parser, startEngine } from "../helpers.ts";
 
@@ -65,5 +66,11 @@ describe("what is real, and what is not", () => {
   });
   test("no match is a real answer", async () => {
     expect((await look("ls | grep zzz", { 1: "a\n" })).columns[1]).toMatchObject({ origin: { mark: "calculated" }, lines: [] });
+  });
+  test("a function of the command is never run as the program with its name", async () => {
+    const command = "grep() { cat; }; echo a | grep x", pipe = outlineOf(parser, command)!.find((n): n is Pipe => n.kind === "pipeline")!;
+    const steps = pipe.steps.map((s) => (s.kind === "simple" ? stepOf(parser, s) : undefined));
+    const { columns } = await viewOf(engine, parser, planOf(parser, command).pipelines[0]!, (n) => (n === 1 ? bytes("a\n") : undefined), "ended", steps);
+    expect(columns.at(-1)!.origin).toEqual({ mark: "none", note: expect.stringContaining("function") });
   });
 });

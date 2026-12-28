@@ -114,8 +114,8 @@ export function outlineOf(parser: Psh, source: string): Node[] | undefined {
 }
 
 /** A call of the command's own function has no marks: they are on the commands inside the function. */
-export function stepOf(parser: Psh, node: Simple, index = 0): Step {
-  const step = { ...readStep(parser, node.source)!, index };
+export function stepOf(parser: Psh, node: Simple): Step {
+  const step = readStep(parser, node.source)!;
   return node.ownFunction ? { ...step, ownFunction: true, effects: { ...step.effects, marks: step.effects.marks.filter((m) => m !== "unknown") } } : step;
 }
 

@@ -18,6 +18,16 @@ const save = async (page: Page) => {
   await page.getByRole("button", { name: "Yes, save the lines" }).click();
   await expect(page.getByText("Saving the lines between the steps.")).toBeVisible();
 };
+const WHOLE = 'cd app && rm -rf dist\nnpm test 2>&1 | grep FAIL > failed.txt\nfor f in *.log; do mv "$f" old/; done';
+/** Each text comes after the one before it. */
+const inOrder = async (page: Page, texts: string[]) => {
+  const all = (await shown(page).textContent())!;
+  let at = 0;
+  for (const text of texts) {
+    at = all.indexOf(text, at);
+    expect(at, text).toBeGreaterThanOrEqual(0);
+  }
+};
 
 test("commands appear while the agent works, with what each step does", async ({ blank: page, agent }) => {
   await page.goto(agent.address);
@@ -107,6 +117,62 @@ test("without saved lines, the text can be pasted by hand", async ({ blank: page
   await expect(step(page, 1)).toContainText("3");
   await page.getByRole("button", { name: "Back to the live view" }).click();
   await expect(shown(page).getByRole("heading", { name: "Label a" })).toBeVisible();
+});
+
+test("every part of a command is explained, in order", async ({ blank: page, agent }) => {
+  await page.goto(agent.address);
+  agent.says("a", WHOLE);
+  await expect(shown(page)).toContainText("The marks come from the text of the command. A program can do more than its name says.");
+  await inOrder(page, ["cd app", "only if that worked:", "rm -rf dist", "Changes something: dist", "Pipeline", "Changes something: failed.txt", "Loop: for f in *.log", 'mv "$f" old/']);
+  await accessible(page);
+});
+
+test("the same with saved lines", async ({ blank: page, agent }) => {
+  test.skip(!bash, "needs the Bash of Git");
+  await page.goto(agent.address);
+  await save(page);
+  await agent.runs("a", "cd . && printf 'b\\na\\n' | sort | cat; echo x > f.txt");
+  await expect(step(page, 3)).toContainText("Calculated by seepipe");
+  expect(await lines(page, 2)).toEqual(["a", "b"]);
+  await expect(shown(page)).toContainText("Changes something: f.txt");
+  await step(page, 3).getByRole("button").first().click();
+  await expect(marked(page, 1)).toHaveText(["a"]);
+});
+
+test("a single pipeline has no extra heading", async ({ blank: page, agent }) => {
+  await page.goto(agent.address);
+  agent.says("a", "git log | sort");
+  await expect(shown(page).getByRole("button", { name: "Paste its text yourself" })).toBeVisible();
+  await expect(shown(page).locator("h3")).toHaveCount(0);
+  await expect(shown(page)).not.toContainText("Pipeline");
+});
+
+test("a command that cannot be read", async ({ blank: page, agent }) => {
+  await page.goto(agent.address);
+  agent.says("a", "echo 'a");
+  await expect(shown(page)).toContainText("seepipe cannot read this command, so it shows only its text.");
+  await expect(shown(page)).toContainText("echo 'a");
+});
+
+test("a long command comes in parts", async ({ blank: page, agent }) => {
+  await page.goto(agent.address);
+  agent.says("a", Array.from({ length: 70 }, (_, i) => `touch f${i + 1}`).join("\n"));
+  const rows = shown(page).getByRole("listitem");
+  await expect(rows).toHaveCount(60);
+  await list(page).getByRole("button", { name: "Label a" }).click();
+  await shown(page).getByRole("button", { name: "Show 10 more" }).click();
+  await expect(rows).toHaveCount(70);
+  agent.says("b", "ls");
+  await expect(list(page).getByRole("listitem")).toHaveCount(2);
+  await expect(shown(page).getByRole("heading", { name: "Label a" })).toBeVisible();
+  await expect(rows).toHaveCount(70);
+});
+
+test("text is never HTML", async ({ blank: page, agent }) => {
+  await page.goto(agent.address);
+  agent.says("a", "for f in '<img src=x onerror=alert(1)>'; do rm \"$f\"; done");
+  await expect(shown(page)).toContainText("Loop: for f in '<img src=x onerror=alert(1)>'");
+  await expect(page.locator("main img")).toHaveCount(0);
 });
 
 test("when seepipe closes, the page says so", async ({ browser, agent }) => {

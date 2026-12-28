@@ -5,15 +5,17 @@ import type { Engine } from "../engine/types.ts";
 import type { LiveCommand, Saving } from "../live/messages.ts";
 import { planOf, type Tapped } from "../live/plan.ts";
 import { viewOf } from "../live/view.ts";
+import type { Step } from "../parser/types.ts";
+import { outlineOf } from "../script/outline.ts";
 import { trace } from "../view/trace.ts";
 import { visible } from "../view/visible.ts";
 import { App } from "./App.tsx";
 import { Columns } from "./Columns.tsx";
 import { FollowedPath, type Selection } from "./FollowedPath.tsx";
-import { Steps } from "./PipelineList.tsx";
 import type { View } from "./session.ts";
 import { ThemeChoice } from "./ThemeChoice.tsx";
 import { setSaving, useLines, useLive } from "./useLive.ts";
+import { WholeCommand } from "./WholeCommand.tsx";
 
 const PAGE = 30;
 const STATES: Record<LiveCommand["state"], string> = { running: "● Running", background: "● In the background", ended: "✓ Ended", failed: "✕ Ended with an error", unknown: "" };
@@ -111,9 +113,14 @@ const WHY: Record<string, string> = {
   unclear: "Nothing was saved for this command, because seepipe could not read it with certainty.",
 };
 
-/** One command, with each of its pipelines. */
+/** One command, with every part of it. */
 function Shown({ command, saving, tools, onPaste }: { command: LiveCommand; saving: Saving; tools: Tools; onPaste(): void }) {
   const { parser } = tools, { pipelines } = useMemo(() => planOf(parser, command.text), [parser, command.text]), copies = useLines(command);
+  const nodes = useMemo(() => outlineOf(parser, command.text), [parser, command.text]);
+  const columns = (index: number, steps: (Step | undefined)[]) => {
+    const pipeline = pipelines[index];
+    return copies && pipeline ? <Lines tools={tools} pipeline={pipeline} steps={steps} copies={copies} state={command.state} /> : undefined;
+  };
   return (
     <section class="shown" aria-label="The command on show">
       <h2>{command.description ? visible(command.description) : "A command"}</h2>
@@ -121,14 +128,8 @@ function Shown({ command, saving, tools, onPaste }: { command: LiveCommand; savi
         <summary>The whole command</summary>
         <pre class="whole"><code>{command.text}</code></pre>
       </details>
+      {nodes ? <WholeCommand parser={parser} nodes={nodes} columns={columns} /> : <p>seepipe cannot read this command, so it shows only its text.</p>}
       {command.why && <p class="note">{WHY[command.why]}</p>}
-      {!pipelines.length && <Steps parser={parser} steps={[command.text]} />}
-      {pipelines.map((p, i) => (
-        <article key={i}>
-          {pipelines.length > 1 && <h3>Pipeline {i + 1} of {pipelines.length}: <code>{visible(p.source.split("\n")[0]!)}</code></h3>}
-          {copies ? <Lines tools={tools} pipeline={p} copies={copies} state={command.state} /> : <Steps parser={parser} steps={p.steps} />}
-        </article>
-      ))}
       {pipelines.length > 0 && !copies && (
         <p class="note">
           {!command.saved && !command.why && saving.state === "on" && command.state !== "running" && "No lines were saved for this command. "}
@@ -139,13 +140,13 @@ function Shown({ command, saving, tools, onPaste }: { command: LiveCommand; savi
   );
 }
 
-function Lines({ tools: { parser, engine }, pipeline, copies, state }: { tools: Tools; pipeline: Tapped; copies: ReadonlyMap<number, Uint8Array>; state: LiveCommand["state"] }) {
+function Lines({ tools: { parser, engine }, pipeline, steps, copies, state }: { tools: Tools; pipeline: Tapped; steps: (Step | undefined)[]; copies: ReadonlyMap<number, Uint8Array>; state: LiveCommand["state"] }) {
   const [view, setView] = useState<View>(), [selection, setSelection] = useState<Selection>();
   useEffect(() => {
     let old = false;
-    void viewOf(engine, parser, pipeline, (n) => copies.get(n), state).then((v) => old || setView(v));
+    void viewOf(engine, parser, pipeline, (n) => copies.get(n), state, steps).then((v) => old || setView(v));
     return () => void (old = true);
-  }, [engine, parser, pipeline, copies, state]);
+  }, [engine, parser, pipeline, steps, copies, state]);
   useEffect(() => {
     const clear = (e: KeyboardEvent) => e.key === "Escape" && setSelection(undefined);
     addEventListener("keydown", clear);
