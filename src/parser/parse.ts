@@ -1,4 +1,5 @@
 import type { Classified, Classification, OutlineRow, Psh } from "../../engine/psh/psh.mjs";
+import { effectsOf } from "../view/effects.ts";
 import { byteToString } from "./positions.ts";
 import type { Parsed, Problem, Safety, Span, Step } from "./types.ts";
 
@@ -100,12 +101,27 @@ function between(source: string, [, end]: Span, [start]: Span): Span {
   return operator ? [end + operator.index, end + operator.index + operator[0].length] : [end, start];
 }
 
+/** Commands in these run apart from the step, so their marks are not the step's. */
+const SUBSTITUTIONS = new Set(["cmd_subst", "backtick", "proc_subst"]);
+
 function toStep(source: string, row: OutlineRow, index: number, at: (s: Span) => Span, facts: Classification, rows: OutlineRow[]): Step {
-  const inside = (r: { span: Span }) => r.span[0] >= row.span[0] && r.span[1] <= row.span[1];
+  const within = (outer: { span: Span }) => (r: { span: Span }) => r.span[0] >= outer.span[0] && r.span[1] <= outer.span[1];
+  const inside = within(row), substitutions = rows.filter((r) => SUBSTITUTIONS.has(r.kind) && inside(r));
   const own = facts.commands.filter(inside), main = own.find((c) => c.parent === null);
   const span = at(row.span), args = main?.words.slice(1).map((w) => w.value) ?? [];
   const command = main?.words[0]?.value ?? "";
-  return { index, source: source.slice(...span), span, command, args, reads: facts.reads.filter(inside).map((r) => r.path), writes: facts.writes.filter(inside).map((w) => w.path), safety: safetyOf(own), varies: varies(command, args, rows.filter(inside)) };
+  const direct = (r: { span: Span }) => inside(r) && !substitutions.some((s) => within(s)(r));
+  // The spans of a command from another text, such as the string of `bash -c`, are in that text. Its parent is in this one.
+  const counts = (c: Classified): boolean => {
+    if (c.source === null) return direct(c);
+    const parent = c.parent === null ? undefined : facts.commands[c.parent];
+    return !!parent && counts(parent);
+  };
+  const counted = new Set(facts.commands.flatMap((c, i) => (counts(c) ? [i] : [])));
+  const effects = effectsOf(facts.commands.filter((_, i) => counted.has(i)), facts.writes.filter((w) => w.command !== null && counted.has(w.command)));
+  const words = rows.filter((r) => r.depth === row.depth + 1 && inside(r));
+  const sets = words.every((r) => r.kind === "assign" || r.kind === "redirect") ? words.flatMap((r) => (r.kind === "assign" ? [/^\w+/.exec(r.info)![0]] : [])) : undefined;
+  return { index, source: source.slice(...span), span, command, args, reads: facts.reads.filter(inside).map((r) => r.path), writes: facts.writes.filter(inside).map((w) => w.path), safety: safetyOf(own), effects, sets, varies: varies(command, args, rows.filter(inside)) };
 }
 
 function safetyOf(commands: Classified[]): Safety {

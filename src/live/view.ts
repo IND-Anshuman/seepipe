@@ -7,6 +7,7 @@ import type { Step } from "../parser/types.ts";
 import { needsMore } from "../script/find.ts";
 import { toLines, type Column, type View } from "../ui/session.ts";
 import { lineStates } from "../view/changes.ts";
+import { NO_EFFECTS } from "../view/effects.ts";
 import { MAX_SAVED, type LiveCommand } from "./messages.ts";
 import type { Tapped } from "./plan.ts";
 
@@ -22,7 +23,7 @@ export async function viewOf(engine: Engine, parser: Psh, pipeline: Tapped, copy
   const columns: Column[] = [];
 
   for (const [i, source] of pipeline.steps.entries()) {
-    const step: Step = { ...(readStep(parser, source) ?? { source, span: [0, source.length], command: "", args: [], reads: [], writes: [], safety: "unknown", varies: false }), index: i };
+    const step: Step = { ...(readStep(parser, source) ?? { source, span: [0, source.length], command: "", args: [], reads: [], writes: [], safety: "unknown", effects: NO_EFFECTS, varies: false }), index: i };
     const show = (mark: NonNullable<Column["origin"]>["mark"], note?: string, data?: Uint8Array, more: Partial<Column> = {}) =>
       void columns.push({ title: source, step, lines: data ? toLines(data) : [], states: [], origin: { mark, note }, ...more });
     const stdin = input(i), last = i === pipeline.steps.length - 1, saved = last ? undefined : input(i + 1);

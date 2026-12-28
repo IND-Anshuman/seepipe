@@ -1,3 +1,5 @@
+import type { Effects } from "../view/effects.ts";
+
 /** Start and end positions in the JavaScript string. */
 export type Span = [start: number, end: number];
 
@@ -17,6 +19,9 @@ export interface Step {
   /** Names of the files it changes or deletes. */
   writes: (string | null)[];
   safety: Safety;
+  effects: Effects;
+  /** The variables it sets, when it has no other words. Empty for a lone `> file`. undefined when it has words. */
+  sets?: string[];
   /** True when the output is different on every run, such as `date`. */
   varies: boolean;
 }
