@@ -1,0 +1,8 @@
+{
+  "does": "Passes variables on to the programs that the shell starts.",
+  "options": {
+    "-n": "stops passing the variable on",
+    "-p": "lists the variables that are passed on",
+    "-f": "passes on functions, not variables"
+  }
+}

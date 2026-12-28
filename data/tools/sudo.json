@@ -1,0 +1,16 @@
+{
+  "does": "Runs a command as the administrator, or as another user.",
+  "with": "Runs `{1}` as the administrator, or as another user.",
+  "wraps": true,
+  "options": {
+    "-u <user>": "runs it as this user",
+    "-g <group>": "runs it with this group",
+    "-E": "keeps your environment variables",
+    "-i": "runs it in a login shell of that user",
+    "-s": "runs it in a shell, or starts one",
+    "-n": "never asks for a password, and fails instead",
+    "-k": "forgets the saved password",
+    "-v": "renews the saved password, and runs nothing",
+    "-l": "lists what you may run"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "does": "Runs commands in a new shell.",
+  "with": "Runs the shell script `{1}`.",
+  "wraps": true,
+  "options": {
+    "-c <command>": "runs the commands in the text that follows",
+    "-e": "stops at the first command that fails",
+    "-x": "prints each command before it runs",
+    "-u": "treats unset variables as an error",
+    "-l": "starts as a login shell",
+    "-i": "starts as an interactive shell",
+    "-n": "reads the commands but does not run them",
+    "-s": "reads the commands from its input",
+    "-o <name>": "turns on the setting with this name"
+  }
+}

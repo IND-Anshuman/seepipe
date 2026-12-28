@@ -1,0 +1,11 @@
+{
+  "does": "Moves files, or gives them a new name.",
+  "options": {
+    "-f": "never asks before it replaces a file",
+    "-i": "asks before it replaces a file",
+    "-n": "never replaces a file",
+    "-u": "only replaces files that are older",
+    "-v": "prints each file it moves",
+    "-t <folder>": "moves into this folder"
+  }
+}

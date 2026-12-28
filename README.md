@@ -15,8 +15,10 @@ the [examples](https://ind-anshuman.github.io/seepipe/examples/). Your text neve
 
 ## While your agent works
 
-A page opens and lists each Bash command that Claude Code runs, with one sentence for every step. At first seepipe
-only reads the logs that Claude Code writes.
+A page opens and lists each Bash command that Claude Code runs. Every part of it gets one sentence, also inside loops,
+conditions and `$(…)`, and parts that change something, use the network or have an unknown effect are marked. The marks
+come from the text of the command, and a program can do more than its name says. At first seepipe only reads the logs
+that Claude Code writes.
 
 If you press **Save the lines…**, you also see the real lines between the steps while the command runs, and can click
 one to follow it. For this, seepipe adds `tee` between the steps, through a setting of Claude Code in that one folder.

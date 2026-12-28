@@ -7,14 +7,16 @@ import type { Step } from "../parser/types.ts";
 import { needsMore } from "../script/find.ts";
 import { toLines, type Column, type View } from "../ui/session.ts";
 import { lineStates } from "../view/changes.ts";
+import { NO_EFFECTS } from "../view/effects.ts";
 import { MAX_SAVED, type LiveCommand } from "./messages.ts";
 import type { Tapped } from "./plan.ts";
 
 /**
  * The columns of a pipeline that the agent ran. The lines between the steps are the real ones. The last step is not
  * saved, because that would hide its exit code, so seepipe runs it on the real lines. What it cannot know, it says.
+ * `steps` come from the whole command, which knows its own functions. A step that is a loop or a group is undefined.
  */
-export async function viewOf(engine: Engine, parser: Psh, pipeline: Tapped, copy: (n: number) => Uint8Array | undefined, state: LiveCommand["state"]): Promise<View> {
+export async function viewOf(engine: Engine, parser: Psh, pipeline: Tapped, copy: (n: number) => Uint8Array | undefined, state: LiveCommand["state"], steps?: (Step | undefined)[]): Promise<View> {
   const ended = state === "ended" || state === "failed", again = pipeline.inside.some((place) => place === "loop" || place === "function");
   const input = (i: number) => (pipeline.inputs[i] === undefined ? undefined : copy(pipeline.inputs[i]));
   const cut = (data: Uint8Array | undefined) => !!data && data.length >= MAX_SAVED;
@@ -22,7 +24,7 @@ export async function viewOf(engine: Engine, parser: Psh, pipeline: Tapped, copy
   const columns: Column[] = [];
 
   for (const [i, source] of pipeline.steps.entries()) {
-    const step: Step = { ...(readStep(parser, source) ?? { source, span: [0, source.length], command: "", args: [], reads: [], writes: [], safety: "unknown", varies: false }), index: i };
+    const step: Step = { ...(steps?.[i] ?? readStep(parser, source) ?? { source, span: [0, source.length], command: "", args: [], reads: [], writes: [], safety: "unknown", effects: NO_EFFECTS, varies: false }), index: i };
     const show = (mark: NonNullable<Column["origin"]>["mark"], note?: string, data?: Uint8Array, more: Partial<Column> = {}) =>
       void columns.push({ title: source, step, lines: data ? toLines(data) : [], states: [], origin: { mark, note }, ...more });
     const stdin = input(i), last = i === pipeline.steps.length - 1, saved = last ? undefined : input(i + 1);
@@ -39,7 +41,8 @@ export async function viewOf(engine: Engine, parser: Psh, pipeline: Tapped, copy
       continue;
     }
 
-    const why = !stdin ? undefined : again ? "It ran in a loop or a function, maybe several times." : cut(stdin) || cut(saved) ? "Only the first 1 MB was saved." : needsMore(parser, source);
+    // seepipe's own program of the same name would give another result than the function.
+    const why = step.ownFunction ? "It is a function from this command." : !stdin ? undefined : again ? "It ran in a loop or a function, maybe several times." : cut(stdin) || cut(saved) ? "Only the first 1 MB was saved." : needsMore(parser, source);
     const result = stdin && !why ? await engine.run(source, stdin, {}).catch(() => undefined) : undefined;
     if (last) {
       // An exit code of 1 is normal, such as `grep` without a match. An error message is not.

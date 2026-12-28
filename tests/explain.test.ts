@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { readStep } from "../src/parser/parse.ts";
+import { outlineOf, stepOf, type Simple } from "../src/script/outline.ts";
 import { explainStep, type Tool } from "../src/view/explain.ts";
 import { parser } from "./helpers.ts";
 
@@ -47,6 +48,32 @@ describe("our own sentences", () => {
     // From counting one long session, see docs/plan.md.
     for (const source of ["grep -anhoIlm1 x f", "grep -E -A2 -B2 --include=*.ts --exclude-dir=x x f", "sed -nE p f", "sed -i s/a/b/ f", "sort -t, -k2 -u f", "tr -d x", "cut -c1-3 f", "tail -c 5 f", "tail -f f", "awk -F, -v x=1 1 f", "jq -rc . f", "xargs -n1 -0 echo", "ls -la", "ls -lh", "curl -sSfL u", "curl -s -o f -H x u"])
       expect([source, explain(source).options.filter((o) => !o.text)]).toEqual([source, []]);
+  });
+});
+
+describe("everyday commands", () => {
+  test.each([
+    ["cd app", "Goes to the folder `app`."], ["cd", "Goes to another folder."], ['cd "$S"', "Goes to another folder."], ["cd -", "Goes to another folder."],
+    ['mv "$f" old/', "Moves files, or gives them a new name."], ["mkdir -p a", "Makes new folders."], ["cp -r a b", "Copies files or folders."],
+    ["[ -f a ]", "Checks whether something is true."], ["sleep 5", "Waits for `5` (seconds, if there is no letter)."],
+  ])("%s", (source, sentence) => expect(explain(source).sentence).toBe(sentence));
+  test("a word that is only known at run time does not hide what rm does", () =>
+    expect(options('rm -rf "$x"')).toEqual({ "-r": expect.stringMatching(/folder/), "-f": expect.any(String) }));
+  test("the everyday commands and their usual options are described", () => {
+    for (const source of ["mkdir -p a", "cp -r a b", "cp -a a b", "mv -f a b", "ln -s a b", "chmod -R 755 a", "touch a", "kill -9 1", "sleep 1", "wait", "cmp -s a b", "du -sh a", "mktemp -d", "which a", "read -r x", "set -e", "break", "export A=1", "source a", "command -v a", "exec a", "bash -c a", "sh a", "sudo -u me a", "rm -rf a", "[ -f a ]", "[ -z a ]", "test 1 -eq 2"])
+      expect([source, explain(source).sentence !== undefined, explain(source).options.filter((o) => !o.text)]).toEqual([source, true, []]);
+  });
+});
+
+describe("parts of a whole command", () => {
+  test.each([["X=5", "Sets the variable `X`."], ["X=5 Y=6", "Sets the variables `X` and `Y`."], ["> f", "Makes an empty file, or empties the one that is there."]])("%s", (source, sentence) =>
+    expect(explain(source)).toEqual({ sentence, options: [] }));
+  const call = (source: string) => stepOf(parser, outlineOf(parser, source)!.at(-1) as Simple);
+  test("a call of the command's own function", () => {
+    expect(explainStep(call("f() { a; }; f -x"))).toEqual({ sentence: "Runs the function `f` from this command.", options: [] });
+    for (const written of ["f", '"f"', "\\f", "X=1 f"]) expect([written, call(`f() { a; }; ${written}`).ownFunction]).toEqual([written, true]);
+    expect(call("f() { a; }; f").effects.marks).toEqual([]);
+    expect(call("f() { a; }; f > out").effects.marks).toEqual(["changes"]);
   });
 });
 

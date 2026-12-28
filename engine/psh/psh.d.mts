@@ -15,6 +15,9 @@ export interface Classified {
   span: [number, number];
   /** Set when the command is inside another one, such as `find -exec rm`. */
   parent: number | null;
+  /** Set when the command comes from another text, such as the string of `bash -c`. Its spans are in that text. */
+  source: number | null;
+  via: string;
   name: string | null;
   categories: string[];
   words: { span: [number, number]; text: string; value: string | null }[];
@@ -22,7 +25,8 @@ export interface Classified {
 export interface Classification {
   commands: Classified[];
   reads: { path: string | null; span: [number, number] }[];
-  writes: { path: string | null; span: [number, number] }[];
+  /** null when no command writes it, such as `done > f`. */
+  writes: { path: string | null; span: [number, number]; command: number | null }[];
 }
 export interface CommandContext {
   args: string[];

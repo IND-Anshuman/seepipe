@@ -4,12 +4,12 @@ import coverageData from "../data/coverage.json" with { type: "json" };
 import differenceData from "../data/differences.json" with { type: "json" };
 import { checkStep, type CheckState, type Difference } from "../parser/check.ts";
 import { optionsOf } from "../parser/options.ts";
-import type { Safety } from "../parser/types.ts";
 import { changedPart, summary, whyNoLinks } from "../view/changes.ts";
 import { contains } from "../view/search.ts";
 import { visible } from "../view/visible.ts";
 import type { Selection } from "./FollowedPath.tsx";
 import { Explanation } from "./Explanation.tsx";
+import { Marks } from "./Marks.tsx";
 import { Sentence } from "./Sentence.tsx";
 import type { Column } from "./session.ts";
 
@@ -17,7 +17,6 @@ const PAGE = 200;
 const differences = differenceData as Difference[];
 const SIGNS = { dropped: "✕", changed: "~", moved: "↕", merged: "⊕", kept: "=" };
 const CHECKS: Record<CheckState, string> = { checked: "✓ Same as GNU", "options-only": "◐ Partly tested", unchecked: "? Not tested", "known-difference": "≠ Can differ" };
-const SAFETY: Record<Safety, string> = { reads: "Only reads", "changes-files": "⚠ Changes files", network: "⚠ Uses the network", unknown: "⚠ Effect unknown" };
 
 interface Props {
   column: Column;
@@ -94,6 +93,7 @@ function LiveAbout({ column }: { column: Column }) {
   return (
     <>
       {step!.command ? <Explanation step={step!} /> : <p>This step is a loop, a group, or a name that is only known when it runs.</p>}
+      {step!.command && <p class="marks"><Marks effects={step!.effects} reads /></p>}
       {mark === "real" && <p class="marks real">Real lines, saved while it ran</p>}
       {mark === "real" && note && <p class="note"><Sentence text={note} /></p>}
     </>
@@ -115,7 +115,7 @@ function About({ column: { step, result, stoppedByNext } }: { column: Column }) 
   return (
     <>
       <Explanation step={step!} />
-      <p class="marks"><span>{CHECKS[check.state]}</span> <span class={step!.safety === "reads" ? undefined : "careful"}>{SAFETY[step!.safety]}</span></p>
+      <p class="marks"><span>{CHECKS[check.state]}</span> <Marks effects={step!.effects} reads /></p>
       {error && <p class="error"><strong>{result.exitCode ? "Error" : "Message"}:</strong> {error}</p>}
       {notes.map((n) => <p key={n} class="note">{n.replaceAll("`", "")}</p>)}
     </>

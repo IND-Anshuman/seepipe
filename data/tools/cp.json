@@ -1,0 +1,15 @@
+{
+  "does": "Copies files or folders.",
+  "options": {
+    "-r": "copies folders with everything in them",
+    "-R": "copies folders with everything in them",
+    "-a": "copies folders, and keeps dates, owners and links",
+    "-p": "keeps dates, owners and permissions",
+    "-f": "deletes and replaces a file that it cannot write to",
+    "-i": "asks before it replaces a file",
+    "-n": "never replaces a file",
+    "-u": "only replaces files that are older",
+    "-v": "prints each file it copies",
+    "-t <folder>": "copies into this folder"
+  }
+}

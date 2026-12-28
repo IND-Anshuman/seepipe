@@ -2,8 +2,8 @@
 
 Your AI wrote this command. See what every step really does.
 
-seepipe shows the shell commands that Claude Code runs in a folder, while it works, and says what each step does.
-If you want, it also shows the real lines between the steps.
+seepipe shows the shell commands that Claude Code runs in a folder, while it works, and says what each part
+does and which parts change something. If you want, it also shows the real lines between the steps.
 
 ```sh
 npx seepipe

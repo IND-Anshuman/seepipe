@@ -143,8 +143,12 @@ main[data-dropping] { outline: 3px dashed var(--deep); outline-offset: 0.5rem; }
 .shown summary { cursor: pointer; color: var(--quiet); }
 .shown .whole { max-height: 14rem; overflow: auto; margin: 0.35rem 0 1rem; font-size: 1rem; white-space: pre-wrap; }
 .shown h3 { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
-.shown article > ol:not(.lines), .shown > ol { padding-left: 1.5rem; list-style: decimal; }
-.shown article > ol > li, .shown > ol > li { margin-bottom: 0.5rem; }
+.tree > li, .steps > li { margin-bottom: 0.5rem; }
+.tree .tree, .steps { padding-left: 1.5rem; }
+.steps { list-style: decimal; }
+.small { color: var(--quiet); }
+.small > p { display: inline; }
+.small > * + * { margin-left: 0.4rem; }
 .real { color: var(--ink); }
 .calculated { font-style: italic; }
 .column > .nothing { color: var(--quiet); font-size: 0.9375rem; padding: 0.5rem 0.6rem; border: 1px dashed var(--edge); border-radius: 4px; align-self: start; }

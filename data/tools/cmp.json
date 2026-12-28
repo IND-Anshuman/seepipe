@@ -1,0 +1,8 @@
+{
+  "options": {
+    "-s": "prints nothing, and only the exit code tells the result",
+    "-l": "lists every byte that differs",
+    "-b": "also prints the bytes that differ",
+    "-n <number>": "compares at most this many bytes"
+  }
+}

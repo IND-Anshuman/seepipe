@@ -1,0 +1,9 @@
+{
+  "does": "Changes who may read, change or run files.",
+  "options": {
+    "-R": "also changes all files and folders inside",
+    "-v": "prints each file",
+    "-c": "prints each file that it changes",
+    "-f": "hides most error messages"
+  }
+}

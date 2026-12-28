@@ -1,0 +1,11 @@
+{
+  "does": "Makes links to files or folders.",
+  "options": {
+    "-s": "makes a symbolic link, which points to the name",
+    "-f": "replaces files that are already there",
+    "-i": "asks before it replaces a file",
+    "-n": "treats a link to a folder as a normal file",
+    "-r": "writes the path from the folder of the link",
+    "-v": "prints each link it makes"
+  }
+}
