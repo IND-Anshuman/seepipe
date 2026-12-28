@@ -71,6 +71,7 @@ describe("parts of a whole command", () => {
   const call = (source: string) => stepOf(parser, outlineOf(parser, source)!.at(-1) as Simple);
   test("a call of the command's own function", () => {
     expect(explainStep(call("f() { a; }; f -x"))).toEqual({ sentence: "Runs the function `f` from this command.", options: [] });
+    for (const written of ["f", '"f"', "\\f", "X=1 f"]) expect([written, call(`f() { a; }; ${written}`).ownFunction]).toEqual([written, true]);
     expect(call("f() { a; }; f").effects.marks).toEqual([]);
     expect(call("f() { a; }; f > out").effects.marks).toEqual(["changes"]);
   });

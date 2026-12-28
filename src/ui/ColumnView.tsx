@@ -93,7 +93,7 @@ function LiveAbout({ column }: { column: Column }) {
   return (
     <>
       {step!.command ? <Explanation step={step!} /> : <p>This step is a loop, a group, or a name that is only known when it runs.</p>}
-      {mark === "real" && step!.command && <p class="marks"><Marks effects={step!.effects} reads /></p>}
+      {step!.command && <p class="marks"><Marks effects={step!.effects} reads /></p>}
       {mark === "real" && <p class="marks real">Real lines, saved while it ran</p>}
       {mark === "real" && note && <p class="note"><Sentence text={note} /></p>}
     </>

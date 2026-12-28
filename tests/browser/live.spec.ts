@@ -137,6 +137,16 @@ test("the same with saved lines", async ({ blank: page, agent }) => {
   await expect(shown(page)).toContainText("Changes something: f.txt");
   await step(page, 3).getByRole("button").first().click();
   await expect(marked(page, 1)).toHaveText(["a"]);
+  // seepipe does not run this last step, but still says what it changes.
+  await agent.runs("b", "echo FAIL | grep FAIL > failed.txt");
+  await expect(step(page, 2)).toContainText("Changes something: failed.txt");
+});
+
+test("a quiet command does not hide what runs inside it", async ({ blank: page, agent }) => {
+  await page.goto(agent.address);
+  agent.says("a", "echo a; echo $(rm -rf dist)");
+  await expect(shown(page)).toContainText("Changes something: dist");
+  await expect(shown(page).locator(".small")).toHaveText(["echo a Prints its own words."]);
 });
 
 test("a single pipeline has no extra heading", async ({ blank: page, agent }) => {

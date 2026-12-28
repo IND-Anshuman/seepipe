@@ -2,7 +2,7 @@ import { Fragment, type VNode } from "preact";
 import { useMemo, useState } from "preact/hooks";
 import type { Psh } from "../../engine/psh/psh.mjs";
 import type { Step } from "../parser/types.ts";
-import { rowsIn, stepOf, type Group, type Node, type Other, type Pipe } from "../script/outline.ts";
+import { nodesIn, rowsIn, stepOf, type Group, type Node, type Other, type Pipe } from "../script/outline.ts";
 import { NO_EFFECTS, type Effects } from "../view/effects.ts";
 import { visible } from "../view/visible.ts";
 import { Explanation } from "./Explanation.tsx";
@@ -17,8 +17,12 @@ const GROUPS: Record<Exclude<Group["kind"], "function">, string> = { loop: "Loop
 const OTHERS: Record<Other["kind"], string> = { test: "Checks whether something is true.", sum: "Calculates with numbers.", other: "seepipe cannot explain this part." };
 const UNKNOWN: Effects = { marks: ["unknown"], files: [] };
 
-const inside = (n: Node): Node[] => [...n.inner.flatMap((i) => i.nodes), ...(n.kind === "pipeline" ? n.steps : "parts" in n ? n.parts.flatMap((p) => p.nodes) : [])];
-const all = (nodes: Node[]): Node[] => nodes.flatMap((n) => [n, ...all(inside(n))]);
+/** How many of the nodes it takes to fill this many rows. A loop is never cut in two. */
+function endOf(nodes: Node[], limit: number): number {
+  let end = 0;
+  for (let rows = 0; end < nodes.length && rows < limit; end++) rows += rowsIn([nodes[end]!]);
+  return end;
+}
 
 interface Props {
   parser: Psh;
@@ -32,19 +36,17 @@ export function WholeCommand({ parser, nodes, columns }: Props) {
   const [limit, setLimit] = useState(ROWS);
   // Only what is on show is read, and only once, so that new lines do not read it again.
   const { end, shown, steps, pipes, count } = useMemo(() => {
-    let end = 0, rows = 0;
-    while (end < nodes.length && rows < limit) rows += rowsIn([nodes[end++]!]);
-    const shown = all(nodes.slice(0, end)), steps = new Map<Node, Step>(), pipes = new Map<Node, (Step | undefined)[]>();
+    const end = endOf(nodes, limit), shown = nodesIn(nodes.slice(0, end)), steps = new Map<Node, Step>(), pipes = new Map<Node, (Step | undefined)[]>();
     for (const n of shown) if (n.kind === "simple") steps.set(n, stepOf(parser, n));
     for (const n of shown) if (n.kind === "pipeline") pipes.set(n, n.steps.map((s) => steps.get(s)));
-    return { end, shown, steps, pipes, count: all(nodes).filter((n) => n.kind === "pipeline").length };
+    return { end, shown, steps, pipes, count: nodesIn(nodes).filter((n) => n.kind === "pipeline").length };
   }, [parser, nodes, limit]);
 
   const whole = nodes.length === 1 ? nodes[0] : undefined;
   const effects = (n: Node) => (n.kind === "simple" ? steps.get(n)!.effects : "effects" in n ? n.effects : n.kind === "other" ? UNKNOWN : NO_EFFECTS);
   const small = (n: Node) => {
     const step = steps.get(n);
-    return !!step && !step.effects.marks.length && (SMALL.has(step.command) || !!step.sets?.length);
+    return !!step && !step.effects.marks.length && !n.inner.length && (SMALL.has(step.command) || !!step.sets?.length);
   };
   const list = (items: Node[], kind = "tree") => <ol class={kind}>{items.map((n, i) => <li key={i} class={small(n) ? "small" : undefined}>{one(n)}</li>)}</ol>;
   const substitutions = (n: Node) => n.inner.map((inner, i) => <Fragment key={i}><p class="place">{inner.when === "first" ? "First runs:" : "Also runs:"}</p>{list(inner.nodes)}</Fragment>);
@@ -73,7 +75,7 @@ export function WholeCommand({ parser, nodes, columns }: Props) {
   return (
     <>
       {list(nodes.slice(0, end))}
-      {end < nodes.length && <button type="button" onClick={() => setLimit(limit + ROWS)}>Show {Math.min(ROWS, rowsIn(nodes.slice(end)))} more</button>}
+      {end < nodes.length && <button type="button" onClick={() => setLimit(limit + ROWS)}>Show {rowsIn(nodes.slice(end, endOf(nodes, limit + ROWS)))} more</button>}
       {shown.some((n) => effects(n).marks.length > 0) && <p class="note">The marks come from the text of the command. A program can do more than its name says.</p>}
     </>
   );

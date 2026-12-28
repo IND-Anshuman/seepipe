@@ -13,7 +13,7 @@ test.each([
   ["node a.js", ["unknown"], []], ["npm test 2>&1", ["unknown"], []], ["$cmd x", ["unknown"], []],
   ["ls", [], []], ["git log", [], []], ["ls > /dev/null 2>&1", [], []], ["tail -f a", [], []],
   ["sudo rm x", ["changes", "unknown"], ["x"]], ["timeout 5 rm x", ["changes"], ["x"]], ["bash -c 'rm x'", ["changes"], ["x"]],
-  ["chmod +x a", ["changes"], ["a"]], ["chmod -R 755 a", ["changes"], ["a"]], ["chmod --reference=x y", ["changes"], ["y"]],
+  ["chmod +x a", ["changes"], ["a"]], ["chmod -R 755 a", ["changes"], ["a"]], ["chmod -x a", ["changes"], ["a"]], ["cat > a <<'E'", ["changes"], ["a"]], ["chmod --reference=x y", ["changes"], ["y"]],
   ["chown me a", ["changes"], ["a"]], ["chown app app", ["changes"], ["app"]], ["find . -exec rm {} ';'", ["changes"], []], ['rm "$x"', ["changes"], []],
   ["echo $(rm x)", [], []], // rm has its own place in the tree
 ])("%s", (source, marks, files) => expect(of(source)).toEqual({ marks, files }));

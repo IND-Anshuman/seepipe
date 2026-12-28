@@ -51,7 +51,7 @@ export function outlineOf(parser: Psh, source: string): Node[] | undefined {
   if (source.length > MAX_SCRIPT) return undefined;
   const { json } = parser.parse(source, { outline: true });
   if (!json.ok) return undefined;
-  const { rows } = json, at = byteToString(source), { writes } = parser.classify(source).json;
+  const { rows } = json, at = byteToString(source), { commands, writes } = parser.classify(source).json;
   const children: number[][] = rows.map(() => []), top: number[] = [], open: number[] = [], pipes = new Map<number, number>();
   rows.forEach((row, i) => {
     open.length = row.depth;
@@ -61,6 +61,7 @@ export function outlineOf(parser: Psh, source: string): Node[] | undefined {
     if (row.kind === "pipeline" && row.info.includes("|")) pipes.set(i, pipes.size);
   });
   const functions = new Set(rows.flatMap((r) => (r.kind === "function" ? [r.info] : [])));
+  const calls = new Set(commands.flatMap((c) => (c.source === null && functions.has(c.words[0]?.value ?? "") ? [c.span[0]] : [])));
 
   const search = (i: number, inner: Inner[]): void => {
     const when = SUBSTITUTIONS[rows[i]!.kind];
@@ -81,8 +82,7 @@ export function outlineOf(parser: Psh, source: string): Node[] | undefined {
     if (row.kind === "simple" || other) {
       for (const c of list) search(c, inner);
       if (other) return [{ ...base, kind: other }];
-      const name = list.map((c) => rows[c]!).find((r) => r.kind === "word");
-      return [{ ...base, kind: "simple", ownFunction: !!name && functions.has(name.text) }];
+      return [{ ...base, kind: "simple", ownFunction: calls.has(row.span[0]) }];
     }
 
     const parts: Part[] = [], written: Classification["writes"] = [];
@@ -119,7 +119,9 @@ export function stepOf(parser: Psh, node: Simple): Step {
   return node.ownFunction ? { ...step, ownFunction: true, effects: { ...step.effects, marks: step.effects.marks.filter((m) => m !== "unknown") } } : step;
 }
 
+/** All nodes, at every depth. */
+export const nodesIn = (nodes: Node[]): Node[] =>
+  nodes.flatMap((n) => [n, ...nodesIn([...n.inner.flatMap((i) => i.nodes), ...(n.kind === "pipeline" ? n.steps : "parts" in n ? n.parts.flatMap((p) => p.nodes) : [])])]);
+
 /** Simple commands and others, at every depth. */
-export function rowsIn(nodes: Node[]): number {
-  return nodes.reduce((n, node) => n + rowsIn(node.inner.flatMap((i) => i.nodes)) + (node.kind === "pipeline" ? rowsIn(node.steps) : "parts" in node ? rowsIn(node.parts.flatMap((p) => p.nodes)) : 1), 0);
-}
+export const rowsIn = (nodes: Node[]): number => nodesIn(nodes).filter((n) => n.kind !== "pipeline" && !("parts" in n)).length;

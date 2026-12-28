@@ -146,7 +146,7 @@ function Lines({ tools: { parser, engine }, pipeline, steps, copies, state }: { 
     let old = false;
     void viewOf(engine, parser, pipeline, (n) => copies.get(n), state, steps).then((v) => old || setView(v));
     return () => void (old = true);
-  }, [engine, parser, pipeline, steps, copies, state]);
+  }, [engine, parser, pipeline, copies, state]); // the steps are those of the pipeline
   useEffect(() => {
     const clear = (e: KeyboardEvent) => e.key === "Escape" && setSelection(undefined);
     addEventListener("keydown", clear);

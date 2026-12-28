@@ -13,7 +13,7 @@ export function effectsOf(commands: Classified[], writes: Classification["writes
   const found = new Set(commands.flatMap((c) => c.categories.flatMap((kind) => KINDS[kind] ?? ["unknown"])));
   // psh takes the mode of `chmod` and the owner of `chown` for a file.
   const noFiles = commands.filter((c) => (c.name === "chmod" || c.name === "chown") && !c.words.some((w) => w.value?.startsWith("--reference")))
-    .map((c) => c.words.slice(1).find((w) => !w.value?.startsWith("-"))?.span[0]);
+    .map((c) => c.words.slice(1).find((w) => !w.value?.startsWith("-") || (c.name === "chmod" && /^-[rwxXst]+$/.test(w.value)))?.span[0]);
   // `{}` is the place where `find -exec` puts each name.
   const files = writes.flatMap(({ path, span }) => (path === null || path === "{}" || noFiles.includes(span[0]) ? [] : [path]));
   return { marks: ORDER.filter((e) => found.has(e)), files: [...new Set(files)] };
